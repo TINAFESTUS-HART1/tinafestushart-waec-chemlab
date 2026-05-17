@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAEC ChemLab Virtual — Complete Practical Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1b2a;--ink2:#1b2d3e;--ink3:#2e4057;
+  --teal:#0a9396;--teal2:#52b788;--teal3:#caf0f8;--teal4:#e8f7f7;
+  --gold:#e9c46a;--gold2:#f4a261;--gold3:#fefae0;
+  --red:#ae2012;--red2:#bb3e03;--red3:#fde8e4;
+  --green:#2d6a4f;--green2:#52b788;--green3:#d8f3dc;
+  --amber:#ca6702;--amber3:#fff8e7;
+  --white:#ffffff;--off:#f7f9fa;--border:#dde4e8;
+  --muted:#6b7f8e;--paper:#edf2f4;
+  --shadow:0 2px 16px rgba(13,27,42,.08);
+  --shadow2:0 6px 32px rgba(13,27,42,.15);
+  --r:10px;--r2:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--off);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.5}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#061828 0%,#0d2a3e 60%,#0a3d4f 100%);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:300;box-shadow:0 2px 24px rgba(0,0,0,.35)}
+.logo{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.logo em{color:var(--teal3);font-style:italic}
+.hdr-right{display:flex;gap:8px;align-items:center}
+.hdr-badge{background:rgba(255,255,255,.1);color:var(--teal3);font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(202,240,248,.2)}
+
+/* NAV */
+.nav{background:var(--ink2);display:flex;padding:0 1rem;overflow-x:auto;border-bottom:2px solid var(--ink3)}
+.nav::-webkit-scrollbar{height:3px}
+.ntab{padding:13px 16px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Sora',sans-serif;display:flex;align-items:center;gap:7px}
+.ntab:hover{color:var(--teal3);background:rgba(10,147,150,.08)}
+.ntab.active{color:var(--teal3);border-bottom-color:var(--teal)}
+
+/* PANELS */
+.panel{display:none}.panel.active{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:1.5rem}
+
+/* TITLES */
+.pg-title{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--ink);margin-bottom:3px}
+.pg-sub{font-size:12.5px;color:var(--muted);margin-bottom:1.5rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--ink);margin:1.5rem 0 .75rem;display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:2px solid var(--teal3)}
+.sec-title .sn{background:var(--teal);color:#fff;width:24px;height:24px;border-radius:50%;font-size:11px;font-family:'Sora',sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* IMPORTANT BOX */
+.imp{background:#fff0ed;border:2px solid var(--red);border-radius:var(--r);padding:14px 16px;margin:1rem 0}
+.imp-hdr{font-weight:700;font-size:12.5px;color:var(--red);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.imp ul{list-style:none;padding:0}
+.imp ul li{font-size:12px;color:#7a1e0d;padding:3px 0 3px 16px;position:relative;line-height:1.55}
+.imp ul li::before{content:'⚠';position:absolute;left:0;font-size:10px;top:4px}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;margin:1rem 0;border-radius:var(--r);box-shadow:var(--shadow)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--white)}
+.tbl th{background:var(--ink);color:#fff;padding:9px 13px;text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.tbl td{padding:9px 13px;border-bottom:1px solid var(--border);color:var(--ink);vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:#f8fbff}
+
+/* CARDS */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r2);padding:1.2rem;box-shadow:var(--shadow);transition:all .2s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow2)}
+.card-icon{font-size:2rem;margin-bottom:8px}
+.card h3{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+.card p,.card li{font-size:12px;color:var(--muted);line-height:1.65}
+.card ul{list-style:none;padding:0}
+.card ul li{padding:2px 0 2px 14px;position:relative}
+.card ul li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:10px;top:3px}
+.ct{border-top:3px solid var(--teal)}.cg{border-top:3px solid var(--green2)}.cr{border-top:3px solid var(--red)}.co{border-top:3px solid var(--gold2)}
+
+/* PPE */
+.ppe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.75rem;margin:1rem 0}
+.ppe-item{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r2);padding:1rem;text-align:center}
+.ppe-item:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+.ppe-ico{font-size:2.5rem;margin-bottom:7px}
+.ppe-name{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.ppe-use{font-size:11px;color:var(--muted);line-height:1.45}
+
+/* SAFETY */
+.safety-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1rem 0}
+.si{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:10px 13px;display:flex;gap:10px;align-items:flex-start}
+.sinum{background:var(--ink);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* CHIPS */
+.chip{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;margin:2px}
+.cw{background:#f5f5f5;border:1.5px solid #ccc;color:#333}
+.cb{background:#dbeafe;border:1.5px solid #93c5fd;color:#1e40af}
+.cg2{background:#dcfce7;border:1.5px solid #86efac;color:#15803d}
+.crd{background:#fee2e2;border:1.5px solid #fca5a5;color:#991b1b}
+.cbr{background:#fef3c7;border:1.5px solid #d97706;color:#78350f}
+.cy{background:#fefce8;border:1.5px solid #eab308;color:#713f12}
+.cor{background:#fff7ed;border:1.5px solid #fb923c;color:#c2410c}
+.gas-co2{background:#fde8e4;color:var(--red2)}.gas-h2{background:#e0f2fe;color:#0369a1}
+.gas-o2{background:#f0fdf4;color:var(--green)}.gas-cl2{background:#fef9c3;color:#713f12}
+.gas-nh3{background:#ede9fe;color:#5b21b6}.gas-so2{background:#fff7ed;color:var(--amber)}
+
+/* ── SIMULATION PANEL ── */
+.sim-outer{display:flex;flex-direction:column;gap:1.25rem}
+.sim-type-bar{display:flex;gap:8px;flex-wrap:wrap}
+.stype-btn{padding:9px 20px;border-radius:24px;font-size:12.5px;font-weight:600;cursor:pointer;border:2px solid var(--border);background:var(--white);color:var(--muted);font-family:'Sora',sans-serif;transition:all .2s}
+.stype-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.sim-layout{display:grid;grid-template-columns:240px 1fr;gap:1.25rem;align-items:start}
+.sim-nav{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow);position:sticky;top:72px}
+.sim-nav-hdr{background:var(--ink);color:#fff;padding:12px 15px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.sbtn{display:flex;align-items:center;gap:9px;width:100%;padding:10px 14px;border:none;background:none;font-family:'Sora',sans-serif;font-size:11.5px;color:var(--muted);cursor:pointer;border-bottom:1px solid var(--border);text-align:left;transition:all .15s}
+.sbtn:last-child{border-bottom:none}
+.sbtn:hover{background:var(--off);color:var(--ink)}
+.sbtn.active{background:var(--teal4);color:var(--teal);font-weight:600}
+.sbtn.done .snum2{background:var(--green2);color:#fff}
+.sbtn.active .snum2{background:var(--teal);color:#fff}
+.snum2{width:20px;height:20px;border-radius:50%;background:var(--border);color:var(--muted);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+
+.step-wrap{display:none}.step-wrap.active{display:block}
+.step-card{background:var(--white);border-radius:var(--r2);box-shadow:var(--shadow);overflow:hidden}
+.step-hdr{background:linear-gradient(90deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.step-tag{background:var(--teal);color:#fff;padding:3px 11px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.step-hdr h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600}
+.step-body{padding:1.25rem}
+.step-diag{border-radius:var(--r);overflow:hidden;margin-bottom:1rem;background:linear-gradient(135deg,#e4f0f8 0%,#eef7f2 100%);border:1.5px solid var(--border);min-height:260px;position:relative}
+.step-diag svg{width:100%;display:block}
+.step-desc{font-size:13px;color:var(--ink);line-height:1.7;margin-bottom:.9rem}
+.step-obs{background:var(--gold3);border-left:3px solid var(--gold2);border-radius:6px;padding:10px 13px;font-size:12px;color:#5c4200;margin-bottom:.75rem}
+.step-obs strong{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);margin-bottom:3px}
+.step-note{background:var(--green3);border-left:3px solid var(--green2);border-radius:6px;padding:10px 13px;font-size:12px;color:#1a4731;margin-bottom:.75rem}
+.step-warn{background:var(--red3);border-left:3px solid var(--red);border-radius:6px;padding:10px 13px;font-size:12px;color:#6b1208;margin-bottom:.75rem}
+.nav-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:.75rem}
+.btn{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;border:none;transition:all .2s}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:#087f85}
+.btn-out{background:transparent;border:2px solid var(--teal);color:var(--teal)}.btn-out:hover{background:var(--teal4)}
+.btn-gold{background:var(--gold2);color:var(--ink)}.btn-gold:hover{background:#e08040}
+
+/* ── TITRATION INTERACTIVE SIM ── */
+.tit-sim-wrap{background:var(--white);border-radius:var(--r2);box-shadow:var(--shadow);padding:1.25rem;margin-top:1rem}
+.tit-sim-wrap h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--ink);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.tit-layout{display:grid;grid-template-columns:240px 1fr 200px;gap:1rem;align-items:start}
+.tit-controls{display:flex;flex-direction:column;gap:10px}
+.ctrl-card{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r);padding:12px}
+.ctrl-card h4{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px}
+.fg{margin-bottom:9px}
+.fg label{font-size:11px;font-weight:600;color:var(--ink3);display:block;margin-bottom:3px}
+.fg select,.fg input[type=number]{width:100%;padding:6px 9px;border:1.5px solid var(--border);border-radius:7px;font-size:12px;font-family:'Sora',sans-serif;background:var(--white);outline:none}
+.fg select:focus,.fg input:focus{border-color:var(--teal)}
+.sldr-g{margin-bottom:9px}
+.sldr-g label{font-size:11px;font-weight:600;color:var(--ink3);display:flex;justify-content:space-between;margin-bottom:3px}
+.sldr-g label span{color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:11px}
+.sldr-g input[type=range]{width:100%;accent-color:var(--teal)}
+.tit-bench{background:linear-gradient(135deg,#e4f0f8 0%,#eef7f2 100%);border-radius:var(--r);border:1.5px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:1rem;gap:10px}
+.ph-disp{background:var(--ink);border-radius:var(--r);padding:10px 15px;display:flex;align-items:center;justify-content:space-between;width:100%}
+.ph-val{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:500;color:#fff}
+.ph-chip{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:700}
+.ph-acid{background:#fecaca;color:var(--red)}.ph-base{background:var(--teal3);color:var(--ink)}.ph-neut{background:#dbeafe;color:#1e40af}
+.ph-bar{width:100%}
+.ph-track{height:10px;border-radius:5px;overflow:hidden;background:linear-gradient(to right,#ef4444,#f97316,#eab308,#22c55e,#3b82f6,#6366f1);position:relative;margin-bottom:3px}
+.ph-needle{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .5s cubic-bezier(.4,0,.2,1)}
+.ph-scale{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.metrics{width:100%}
+.met-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border)}
+.met-row:last-child{border-bottom:none}
+.met-lbl{font-size:11px;color:var(--muted)}
+.met-val{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink);font-weight:500}
+.curve-wrap{background:var(--off);border-radius:var(--r);padding:10px;border:1.5px solid var(--border)}
+.curve-wrap h4{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.log-box{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r);padding:9px;max-height:160px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:11px}
+.log-e{padding:2px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.log-e.ep{color:var(--teal);font-weight:700}
+.rxn-box{background:var(--gold3);border-radius:var(--r);padding:9px 12px;font-size:11px;color:#5c4200;font-family:'JetBrains Mono',monospace;margin-top:8px;border:1px solid var(--gold)}
+
+/* ── QUAL SIM ── */
+.qual-sim-wrap{background:var(--white);border-radius:var(--r2);box-shadow:var(--shadow);padding:1.25rem;margin-top:1rem}
+.qual-sim-layout{display:grid;grid-template-columns:220px 1fr 220px;gap:1rem;align-items:start}
+.test-btn-grid{display:flex;flex-direction:column;gap:6px}
+.test-btn{padding:9px 12px;background:var(--off);border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;text-align:left;color:var(--ink3);transition:all .2s}
+.test-btn:hover{border-color:var(--teal);background:var(--teal4)}
+.test-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.qual-canvas{background:linear-gradient(135deg,#e4f0f8,#eef7f2);border-radius:var(--r2);border:1.5px solid var(--border);min-height:320px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.test-tubes-area{display:flex;gap:1rem;align-items:flex-end;padding:1rem}
+.tt-wrap{display:flex;flex-direction:column;align-items:center;gap:5px}
+.tt-label{font-size:11px;font-weight:700;color:var(--ink);font-family:'Sora',sans-serif}
+.tt-result{font-size:10px;color:var(--muted);text-align:center;max-width:70px;line-height:1.3}
+.qual-obs-panel{display:flex;flex-direction:column;gap:10px}
+.obs-card{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r);padding:12px}
+.obs-card h4{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.obs-row{padding:5px 0;border-bottom:1px solid var(--border);font-size:11.5px}
+.obs-row:last-child{border-bottom:none}
+.obs-ion{font-weight:700;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:12px}
+.obs-result{font-size:11px;color:var(--muted)}
+.obs-inf{font-size:10.5px;color:var(--teal);font-weight:600;margin-top:1px}
+.ppt-display{width:60px;height:110px;border-radius:30px 30px 4px 4px;border:2px solid rgba(0,0,0,.12);position:relative;overflow:hidden;flex-shrink:0;transition:all .6s}
+.ppt-liquid{position:absolute;bottom:0;width:100%;transition:all .8s ease;border-radius:0 0 2px 2px}
+.qual-info{background:var(--ink);color:#fff;border-radius:var(--r);padding:12px;font-size:11.5px;line-height:1.7;margin-top:8px}
+.qual-info .qi-ion{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--teal3);margin-bottom:6px}
+
+/* ── YOUTUBE PANEL ── */
+.yt-layout{display:grid;grid-template-columns:260px 1fr;gap:1.25rem;align-items:start}
+.yt-nav{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow);position:sticky;top:72px}
+.yt-nav-hdr{background:var(--ink2);color:#fff;padding:12px 15px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.yt-cat-hdr{background:var(--off);padding:9px 14px;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+.yt-btn{display:flex;align-items:center;gap:9px;width:100%;padding:10px 14px;border:none;background:none;font-family:'Sora',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;border-bottom:1px solid var(--border);text-align:left;transition:all .15s}
+.yt-btn:hover{background:var(--off);color:var(--ink)}
+.yt-btn.active{background:#fff0f0;color:#c00;font-weight:600}
+.yt-btn .yt-thumb{width:50px;height:35px;border-radius:5px;object-fit:cover;flex-shrink:0;background:var(--border)}
+.yt-btn .yt-info{flex:1;min-width:0}
+.yt-btn .yt-ttl{font-size:11.5px;font-weight:600;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yt-btn .yt-dur{font-size:10px;color:var(--muted);margin-top:2px}
+.yt-main{background:var(--white);border-radius:var(--r2);box-shadow:var(--shadow);overflow:hidden}
+.yt-player{position:relative;overflow:hidden;background:#0d1117;border-radius:var(--r2) var(--r2) 0 0;cursor:pointer}
+.yt-thumb-wrap{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0d1117}
+.yt-thumb-wrap img{width:100%;height:100%;object-fit:cover;opacity:0.85;transition:opacity .2s}
+.yt-thumb-wrap:hover img{opacity:1}
+.yt-play-btn{position:absolute;width:72px;height:72px;background:rgba(255,0,0,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.yt-thumb-wrap:hover .yt-play-btn{transform:scale(1.1);background:#ff0000}
+.yt-play-btn::after{content:'';border-style:solid;border-width:14px 0 14px 26px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.yt-open-btn{display:block;width:100%;padding:14px;background:#ff0000;color:#fff;font-size:14px;font-weight:700;text-align:center;text-decoration:none;font-family:'Sora',sans-serif;transition:background .2s;letter-spacing:.02em}
+.yt-open-btn:hover{background:#cc0000}
+.yt-open-btn span{font-size:18px;margin-right:6px}
+.yt-meta{padding:1.25rem}
+.yt-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+.yt-desc{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:1rem}
+.yt-tags{display:flex;flex-wrap:wrap;gap:6px}
+.yt-tag{background:var(--teal4);color:var(--teal);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.no-video{display:flex;flex-direction:column;align-items:center;justify-content:center;height:320px;color:var(--muted);font-size:13px;gap:10px}
+
+/* QUIZ */
+.quiz-wrap{display:grid;grid-template-columns:1fr 290px;gap:1.25rem}
+.quiz-main{background:var(--white);border-radius:var(--r2);box-shadow:var(--shadow);padding:1.5rem}
+.q-block{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border)}
+.q-block:last-of-type{border-bottom:none}
+.q-text{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:10px;line-height:1.5;display:flex;gap:8px}
+.q-badge{background:var(--ink);color:#fff;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+.q-opts{display:flex;flex-direction:column;gap:6px}
+.q-opt{padding:9px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:12.5px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.q-opt:hover{border-color:var(--teal);background:var(--teal4)}
+.q-opt.picked{border-color:var(--teal);background:var(--teal4);color:var(--ink)}
+.q-opt.correct{border-color:var(--green2);background:var(--green3);color:var(--green)}
+.q-opt.wrong{border-color:var(--red);background:var(--red3);color:var(--red)}
+.q-fb{font-size:12px;margin-top:8px;padding:8px 11px;border-radius:6px;display:none;line-height:1.55}
+.q-fb.show{display:block}
+.q-fb.ok{background:var(--green3);color:var(--green);border-left:3px solid var(--green2)}
+.q-fb.bad{background:var(--red3);color:var(--red);border-left:3px solid var(--red)}
+.score-card{background:var(--ink);border-radius:var(--r2);padding:1.4rem;color:#fff;text-align:center}
+.score-card .sc-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal3);margin-bottom:8px}
+.score-big{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:#fff}
+.score-max{font-size:13px;color:var(--teal3)}
+.score-msg{font-size:12px;color:rgba(255,255,255,.65);margin-top:8px;line-height:1.5}
+.prog-dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;justify-content:center}
+.pdot{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.15);font-size:8.5px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4)}
+.pdot.ok{background:var(--teal2);color:var(--ink)}.pdot.bad{background:#f87171;color:#fff}
+.pb{height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin-top:7px}
+.pb-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px;transition:width .5s}
+.quiz-sidebar{display:flex;flex-direction:column;gap:10px;position:sticky;top:72px}
+
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(35px);opacity:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes bubbleUp{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(-30px);opacity:0}}
+.drip{animation:drip 1.4s ease-in infinite}
+.bubble{animation:bubbleUp 2s ease-out infinite}
+
+@media(max-width:900px){
+  .sim-layout,.tit-layout,.qual-sim-layout,.yt-layout,.quiz-wrap{grid-template-columns:1fr}
+  .safety-list,.grid2,.grid3{grid-template-columns:1fr}
+  .sim-nav,.yt-nav,.quiz-sidebar{position:static}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">
+    <div class="logo-icon">⚗️</div>
+    WAEC <em>ChemLab</em> Virtual
+  </div>
+  <div class="hdr-right">
+    <span class="hdr-badge">SS2 · SS3</span>
+    <span class="hdr-badge">WAEC Standard</span>
+  </div>
+</header>
+
+<nav class="nav">
+  <button class="ntab active" onclick="showPanel('theory',this)">📚 Theory</button>
+  <button class="ntab" onclick="showPanel('sim',this)">🔬 Interactive Simulations</button>
+  <button class="ntab" onclick="showPanel('videos',this)">▶️ Video Library</button>
+  <button class="ntab" onclick="showPanel('quiz',this)">📝 Quiz (20 Qs)</button>
+</nav>
+
+<!-- ══════════════════════ THEORY ══════════════════════ -->
+<div class="panel active" id="panel-theory">
+<div class="wrap">
+  <div class="pg-title">Chemistry Laboratory — Theory & Foundations</div>
+  <div class="pg-sub">WAEC Senior Secondary Chemistry SS2/SS3 — Complete Practical Theory</div>
+
+  <div class="sec-title"><span class="sn">1</span>Laboratory Equipment & Their Uses</div>
+  <div class="imp"><div class="imp-hdr">🚨 EXAMINER'S NOTE — Equipment (Common WAEC Errors)</div><ul>
+    <li>A <strong>burette</strong> is read from 0 (TOP) downwards — 0 cm³ is at TOP, 50 cm³ is at BOTTOM</li>
+    <li>Never use a <strong>measuring cylinder</strong> for titration — NOT precise enough (±0.5 cm³ error)</li>
+    <li>A <strong>pipette</strong> delivers FIXED volume; a <strong>burette</strong> delivers VARIABLE volume</li>
+    <li><strong>Conical flask</strong> is preferred over beaker in titration — narrow neck prevents splashing during swirling</li>
+    <li>Always read colourless liquids from the <strong>BOTTOM of the meniscus</strong>; coloured liquids from the TOP</li>
+    <li>A <strong>white tile</strong> under the flask MUST be stated in WAEC answers — examiners mark this specifically</li>
+  </ul></div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Equipment</th><th>Precision</th><th>Main Use</th><th>WAEC Note</th></tr>
+    <tr><td><strong>Burette (50 cm³)</strong></td><td>±0.05 cm³</td><td>Delivers variable volumes of titrant</td><td>Read to 2 decimal places. Remove funnel before reading.</td></tr>
+    <tr><td><strong>Pipette (25 cm³)</strong></td><td>±0.06 cm³</td><td>Transfers exact fixed volume to flask</td><td>Use pipette filler — NEVER mouth suction.</td></tr>
+    <tr><td><strong>Conical Flask (250 cm³)</strong></td><td>—</td><td>Holds analyte + indicator during titration</td><td>Rinse with distilled water only, NOT the analyte.</td></tr>
+    <tr><td><strong>Volumetric Flask (250 cm³)</strong></td><td>±0.12 cm³</td><td>Preparing standard solutions</td><td>Read at eye level — bottom of meniscus at graduation mark.</td></tr>
+    <tr><td><strong>Measuring Cylinder</strong></td><td>±0.5 cm³</td><td>Approximate volumes only</td><td>NOT acceptable for titration accuracy.</td></tr>
+    <tr><td><strong>Beaker</strong></td><td>±5 cm³</td><td>Dissolving solids, temporary holding</td><td>NOT for accurate measurements.</td></tr>
+    <tr><td><strong>Retort Stand, Boss & Clamp</strong></td><td>—</td><td>Holds burette vertically</td><td>Burette MUST be vertical — tilting gives inaccurate readings.</td></tr>
+    <tr><td><strong>Funnel</strong></td><td>—</td><td>Filling burette only</td><td>MUST be removed before taking any reading.</td></tr>
+    <tr><td><strong>Test Tube</strong></td><td>—</td><td>Small-scale reactions, gas tests, ppt tests</td><td>Hold with test tube holder when heating. Never point at anyone.</td></tr>
+    <tr><td><strong>Dropping Pipette</strong></td><td>—</td><td>Adding indicators (2–3 drops)</td><td>Maximum 3 drops of indicator — excess causes error.</td></tr>
+    <tr><td><strong>Bunsen Burner</strong></td><td>—</td><td>Heating substances</td><td>Blue flame = hot (complete combustion); Yellow = cool (incomplete).</td></tr>
+    <tr><td><strong>Wash Bottle</strong></td><td>—</td><td>Delivering distilled water</td><td>Contains DISTILLED water only.</td></tr>
+    <tr><td><strong>Tripod Stand + Wire Gauze</strong></td><td>—</td><td>Supports vessel over Bunsen flame</td><td>Wire gauze distributes heat evenly, prevents cracking.</td></tr>
+  </table></div>
+
+  <div class="sec-title"><span class="sn">2</span>Personal Protective Equipment (PPE)</div>
+  <div class="imp"><div class="imp-hdr">🚨 EXAMINER'S NOTE — PPE Questions</div><ul>
+    <li>When asked "State TWO precautions" — ALWAYS include <strong>wearing safety goggles</strong> AND <strong>lab coat</strong></li>
+    <li>Safety goggles protect against <strong>chemical splashes</strong> specifically — say this, not just "protection"</li>
+    <li>Gloves must be <strong>chemical-resistant (nitrile/latex)</strong> — ordinary gloves are NOT acceptable</li>
+    <li>Open shoes are NEVER allowed — <strong>closed-toe shoes</strong> are mandatory in the laboratory</li>
+  </ul></div>
+  <div class="ppe-grid">
+    <div class="ppe-item"><div class="ppe-ico">🥽</div><div class="ppe-name">Safety Goggles</div><div class="ppe-use">Protect eyes from chemical splashes, fumes, flying debris. Worn at ALL times during experiments.</div></div>
+    <div class="ppe-item"><div class="ppe-ico">🥼</div><div class="ppe-name">Laboratory Coat</div><div class="ppe-use">Protects skin and clothing from chemical spills and heat. Must cover arms fully. Always buttoned.</div></div>
+    <div class="ppe-item"><div class="ppe-ico">🧤</div><div class="ppe-name">Chemical-Resistant Gloves</div><div class="ppe-use">Nitrile or latex gloves protect hands from corrosive acids, alkalis, and toxic substances.</div></div>
+    <div class="ppe-item"><div class="ppe-ico">😷</div><div class="ppe-name">Face Mask / Respirator</div><div class="ppe-use">Protects from harmful fumes and vapours when handling HCl, NH₃, and volatile substances.</div></div>
+    <div class="ppe-item"><div class="ppe-ico">👟</div><div class="ppe-name">Closed-Toe Shoes</div><div class="ppe-use">Protects feet from spilled chemicals and falling glassware. Sandals are strictly prohibited.</div></div>
+    <div class="ppe-item"><div class="ppe-ico">🪢</div><div class="ppe-name">Hair Restraint</div><div class="ppe-use">Long hair must be tied back — prevents contamination of experiments and fire risk near flames.</div></div>
+  </div>
+
+  <div class="sec-title"><span class="sn">3</span>Safety in the Laboratory</div>
+  <div class="imp"><div class="imp-hdr">🚨 EXAMINER'S NOTE — Safety Rules</div><ul>
+    <li>Diluting conc. H₂SO₄: <strong>Always add ACID to WATER</strong> — NEVER water to acid (exothermic → dangerous spattering)</li>
+    <li>To smell gas in lab: <strong>WAFT</strong> — wave hand over container, NEVER inhale directly</li>
+    <li>Fire involving electrical equipment: use <strong>CO₂ extinguisher ONLY</strong> — NEVER water</li>
+    <li>Disposal: <strong>neutralise acids/alkalis first</strong>, then dilute and wash with water</li>
+  </ul></div>
+  <ul class="safety-list">
+    <li class="si"><span class="sinum">1</span><span>No food or drink in the laboratory at any time — chemicals can contaminate and cause poisoning</span></li>
+    <li class="si"><span class="sinum">2</span><span>Never work alone — always have a teacher or supervisor present</span></li>
+    <li class="si"><span class="sinum">3</span><span>Label all containers — unlabelled chemicals must NEVER be used</span></li>
+    <li class="si"><span class="sinum">4</span><span>Know emergency exits, fire extinguishers, first aid kit, and eye-wash station locations</span></li>
+    <li class="si"><span class="sinum">5</span><span><strong>Diluting H₂SO₄:</strong> Add acid SLOWLY to water while stirring — NEVER water to acid</span></li>
+    <li class="si"><span class="sinum">6</span><span><strong>Heating test tubes:</strong> Point mouth AWAY from self and others; heat gently at the side</span></li>
+    <li class="si"><span class="sinum">7</span><span>All experiments producing toxic gases (Cl₂, SO₂, H₂S, NH₃) must be done in a fume cupboard</span></li>
+    <li class="si"><span class="sinum">8</span><span><strong>Acid spill:</strong> Neutralise with NaHCO₃ solution; rinse with copious water for 15 minutes</span></li>
+    <li class="si"><span class="sinum">9</span><span>Broken glassware: use brush and dustpan ONLY — never pick up with bare hands</span></li>
+    <li class="si"><span class="sinum">10</span><span>Never return excess chemicals to original bottles — contamination of entire stock</span></li>
+  </ul>
+
+  <div class="sec-title"><span class="sn">4</span>Quantitative Analysis</div>
+  <div class="imp"><div class="imp-hdr">🚨 EXAMINER'S NOTE — Quantitative Analysis (High-Mark Area)</div><ul>
+    <li>Always show the <strong>mole ratio</strong> from the balanced equation before calculating — earns method marks</li>
+    <li><strong>Volumes MUST be in dm³</strong> when using n = CV (divide cm³ by 1000)</li>
+    <li>State the formula <strong>C₁V₁/n₁ = C₂V₂/n₂</strong> clearly — must be written out</li>
+    <li>Concordant titres must agree to within <strong>±0.10 cm³</strong> — the ROUGH titre is NEVER used in calculation</li>
+    <li>Final answer must include <strong>units (mol/dm³)</strong> and appropriate significant figures (3–4 d.p.)</li>
+  </ul></div>
+  <div class="grid2">
+    <div class="card ct"><h3>Key Formulae</h3>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:2.2;background:var(--off);padding:10px;border-radius:6px;margin-top:8px;color:var(--ink)">
+        n = C × V &nbsp;&nbsp;(V in dm³)<br>C₁V₁/n₁ = C₂V₂/n₂<br>Titre = Final − Initial reading<br>Mass = n × M<br>% purity = (actual/theoretical) × 100
+      </div>
+    </div>
+    <div class="card co"><h3>Worked Example</h3>
+      <p style="font-size:12px;line-height:1.8;margin-top:6px">25.0 cm³ NaOH required 22.50 cm³ of 0.100 mol/dm³ HCl (1:1 ratio)<br><br>
+      <strong>n(HCl)</strong> = 0.100 × 22.50÷1000 = 0.00225 mol<br>
+      <strong>n(NaOH)</strong> = 0.00225 mol (same moles, 1:1)<br>
+      <strong>C(NaOH)</strong> = 0.00225 ÷ 0.025 = <span style="color:var(--teal);font-weight:700">0.0900 mol/dm³</span></p>
+    </div>
+  </div>
+
+  <div class="sec-title"><span class="sn">5</span>Qualitative Analysis</div>
+  <div class="imp"><div class="imp-hdr">🚨 EXAMINER'S NOTE — Qualitative Analysis (Most Tested Area)</div><ul>
+    <li>Always write the <strong>ionic equation</strong> for precipitation reactions — e.g. Fe³⁺ + 3OH⁻ → Fe(OH)₃↓</li>
+    <li>For <strong>flame test</strong>: clean wire loop with HCl before EACH test — must state this in answers</li>
+    <li>State whether ppt is <strong>soluble in excess NaOH or NH₃</strong> — this distinguishes cations</li>
+    <li>Always state <strong>colour AND physical state</strong> of ppt: "white gelatinous precipitate", not just "white"</li>
+    <li>CO₂ test: limewater turns <strong>milky/chalky white</strong> — NOT just "turns white" (must say milky)</li>
+  </ul></div>
+
+  <div class="tbl-wrap" style="margin-bottom:1rem"><table class="tbl">
+    <tr><th>Cation</th><th>With dilute NaOH</th><th>Excess NaOH</th><th>With dilute NH₃</th><th>Excess NH₃</th><th>Flame</th></tr>
+    <tr><td><strong>NH₄⁺</strong></td><td>Pungent gas on warming → turns damp red litmus blue</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td><strong>Fe²⁺</strong></td><td><span class="chip cg2">Green gelatinous ppt</span></td><td>Insoluble; turns brown on standing</td><td><span class="chip cg2">Green ppt</span></td><td>Insoluble</td><td>—</td></tr>
+    <tr><td><strong>Fe³⁺</strong></td><td><span class="chip cbr">Reddish-brown ppt</span></td><td>Insoluble</td><td><span class="chip cbr">Reddish-brown ppt</span></td><td>Insoluble</td><td>—</td></tr>
+    <tr><td><strong>Cu²⁺</strong></td><td><span class="chip cb">Pale blue ppt</span></td><td>Insoluble</td><td><span class="chip cb">Pale blue ppt</span></td><td>Dissolves → <strong>deep blue solution</strong></td><td>—</td></tr>
+    <tr><td><strong>Zn²⁺</strong></td><td><span class="chip cw">White ppt</span></td><td>Dissolves (amphoteric)</td><td><span class="chip cw">White ppt</span></td><td>Dissolves → colourless</td><td>—</td></tr>
+    <tr><td><strong>Al³⁺</strong></td><td><span class="chip cw">White gelatinous ppt</span></td><td>Dissolves (amphoteric)</td><td><span class="chip cw">White gelatinous ppt</span></td><td>Insoluble</td><td>—</td></tr>
+    <tr><td><strong>Ca²⁺</strong></td><td><span class="chip cw">White ppt</span> (conc.)</td><td>Insoluble</td><td>No ppt</td><td>—</td><td>Brick red</td></tr>
+    <tr><td><strong>Na⁺</strong></td><td>No ppt</td><td>—</td><td>—</td><td>—</td><td>Yellow/Orange</td></tr>
+    <tr><td><strong>K⁺</strong></td><td>No ppt</td><td>—</td><td>—</td><td>—</td><td>Lilac/Violet</td></tr>
+    <tr><td><strong>Pb²⁺</strong></td><td><span class="chip cw">White ppt</span></td><td>Dissolves</td><td><span class="chip cw">White ppt</span></td><td>Insoluble</td><td>—</td></tr>
+  </table></div>
+
+  <div class="tbl-wrap" style="margin-bottom:1rem"><table class="tbl">
+    <tr><th>Anion</th><th>Reagent(s)</th><th>Observation</th><th>Ionic Equation</th></tr>
+    <tr><td><strong>CO₃²⁻</strong></td><td>Dilute HCl</td><td>Effervescence; gas turns limewater <strong>milky white</strong></td><td>CO₃²⁻ + 2H⁺ → H₂O + CO₂↑</td></tr>
+    <tr><td><strong>SO₄²⁻</strong></td><td>Dilute HCl then BaCl₂</td><td><span class="chip cw">White ppt</span> insoluble in dilute HCl</td><td>Ba²⁺ + SO₄²⁻ → BaSO₄↓</td></tr>
+    <tr><td><strong>Cl⁻</strong></td><td>Dilute HNO₃ then AgNO₃</td><td><span class="chip cw">White curdy ppt</span> soluble in dilute NH₃</td><td>Ag⁺ + Cl⁻ → AgCl↓</td></tr>
+    <tr><td><strong>Br⁻</strong></td><td>Dilute HNO₃ then AgNO₃</td><td><span class="chip cy">Pale yellow ppt</span> sparingly soluble in NH₃</td><td>Ag⁺ + Br⁻ → AgBr↓</td></tr>
+    <tr><td><strong>I⁻</strong></td><td>Dilute HNO₃ then AgNO₃</td><td><span class="chip cy">Yellow ppt</span> insoluble in NH₃</td><td>Ag⁺ + I⁻ → AgI↓</td></tr>
+    <tr><td><strong>NO₃⁻</strong></td><td>Dil H₂SO₄ + FeSO₄ → conc. H₂SO₄ (side)</td><td>Brown ring at junction of liquids</td><td>Fe²⁺ + NO + complexes → [Fe(NO)]²⁺</td></tr>
+  </table></div>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Gas</th><th>Colour/Smell</th><th>Test</th><th>Result (Positive)</th></tr>
+    <tr><td><span class="chip gas-co2">CO₂</span></td><td>Colourless, odourless</td><td>Bubble through limewater</td><td>Turns <strong>milky white</strong></td></tr>
+    <tr><td><span class="chip gas-h2">H₂</span></td><td>Colourless, odourless</td><td>Burning splint</td><td>Burns with <strong>squeaky pop</strong></td></tr>
+    <tr><td><span class="chip gas-o2">O₂</span></td><td>Colourless, odourless</td><td>Glowing splint</td><td>Glowing splint <strong>relights</strong></td></tr>
+    <tr><td><span class="chip gas-cl2">Cl₂</span></td><td>Yellow-green, pungent</td><td>Damp litmus paper</td><td>Turns red → blue then <strong>bleaches white</strong></td></tr>
+    <tr><td><span class="chip gas-nh3">NH₃</span></td><td>Colourless, pungent</td><td>Damp red litmus paper</td><td>Turns damp red litmus <strong>blue</strong></td></tr>
+    <tr><td><span class="chip gas-so2">SO₂</span></td><td>Colourless, choking</td><td>K₂Cr₂O₇ paper (acidified)</td><td>Turns from <strong>orange to green</strong></td></tr>
+  </table></div>
+
+  <button class="btn btn-teal" style="margin-top:1rem" onclick="showPanel('sim',document.querySelectorAll('.ntab')[1])">Go to Interactive Simulations →</button>
+</div>
+</div>
+
+<!-- ══════════════════════ SIMULATIONS ══════════════════════ -->
+<div class="panel" id="panel-sim">
+<div class="wrap">
+  <div class="pg-title">Interactive Simulations</div>
+  <div class="pg-sub">Full interactive titration simulator + complete qualitative analysis simulator — WAEC practical standard</div>
+
+  <div class="sim-outer">
+    <div class="sim-type-bar">
+      <button class="stype-btn active" onclick="switchSimType('titration',this)">⚗️ Acid-Base Titration Simulation</button>
+      <button class="stype-btn" onclick="switchSimType('qualitative',this)">🔬 Qualitative Analysis Simulation</button>
+    </div>
+
+    <!-- ── TITRATION SIMULATION ── -->
+    <div id="sim-titration-block">
+      <div class="sim-layout">
+        <div class="sim-nav">
+          <div class="sim-nav-hdr">Titration Steps</div>
+          <button class="sbtn active" onclick="gotoTStep(0,this)"><span class="snum2">1</span>PPE & Safety</button>
+          <button class="sbtn" onclick="gotoTStep(1,this)"><span class="snum2">2</span>Burette Setup</button>
+          <button class="sbtn" onclick="gotoTStep(2,this)"><span class="snum2">3</span>Filling Burette</button>
+          <button class="sbtn" onclick="gotoTStep(3,this)"><span class="snum2">4</span>Pipetting the Base</button>
+          <button class="sbtn" onclick="gotoTStep(4,this)"><span class="snum2">5</span>Adding Indicator</button>
+          <button class="sbtn" onclick="gotoTStep(5,this)"><span class="snum2">6</span>Initial Reading</button>
+          <button class="sbtn" onclick="gotoTStep(6,this)"><span class="snum2">7</span>Rough Titration</button>
+          <button class="sbtn" onclick="gotoTStep(7,this)"><span class="snum2">8</span>Accurate Titration</button>
+          <button class="sbtn" onclick="gotoTStep(8,this)"><span class="snum2">9</span>Endpoint Detection</button>
+          <button class="sbtn" onclick="gotoTStep(9,this)"><span class="snum2">10</span>Calculation</button>
+        </div>
+        <div id="titration-step-content"></div>
+      </div>
+
+      <!-- INTERACTIVE TITRATION ENGINE -->
+      <div class="tit-sim-wrap">
+        <h3>⚗️ Interactive Titration Engine <span style="font-size:11px;color:var(--muted);font-family:'Sora',sans-serif;font-weight:400">— Adjust all WAEC acids, bases & parameters in real time</span></h3>
+        <div class="tit-layout">
+          <div class="tit-controls">
+            <div class="ctrl-card">
+              <h4>Solutions</h4>
+              <div class="fg"><label>Acid in Burette</label>
+                <select id="acid-sel" onchange="updateTit()">
+                  <option value="HCl,1,Hydrochloric acid">HCl — Hydrochloric acid</option>
+                  <option value="H2SO4,2,Sulphuric acid">H₂SO₄ — Sulphuric acid</option>
+                  <option value="HNO3,1,Nitric acid">HNO₃ — Nitric acid</option>
+                  <option value="CH3COOH,1,Ethanoic (acetic) acid">CH₃COOH — Ethanoic acid</option>
+                  <option value="H3PO4,3,Phosphoric acid">H₃PO₄ — Phosphoric acid</option>
+                  <option value="H2C2O4,2,Oxalic acid">H₂C₂O₄ — Oxalic (ethanedioic) acid</option>
+                </select>
+              </div>
+              <div class="fg"><label>Base in Conical Flask</label>
+                <select id="base-sel" onchange="updateTit()">
+                  <option value="NaOH,1,Sodium hydroxide">NaOH — Sodium hydroxide</option>
+                  <option value="KOH,1,Potassium hydroxide">KOH — Potassium hydroxide</option>
+                  <option value="Ca(OH)2,2,Calcium hydroxide">Ca(OH)₂ — Calcium hydroxide</option>
+                  <option value="NH3,1,Ammonia solution">NH₃ — Ammonia solution</option>
+                  <option value="Na2CO3,2,Sodium carbonate">Na₂CO₃ — Sodium carbonate</option>
+                  <option value="NaHCO3,1,Sodium hydrogen carbonate">NaHCO₃ — Sodium hydrogen carbonate</option>
+                  <option value="K2CO3,2,Potassium carbonate">K₂CO₃ — Potassium carbonate</option>
+                  <option value="Mg(OH)2,2,Magnesium hydroxide">Mg(OH)₂ — Magnesium hydroxide</option>
+                </select>
+              </div>
+              <div class="fg"><label>Indicator</label>
+                <select id="ind-sel" onchange="updateTit()">
+                  <option value="phenolphthalein">Phenolphthalein (pH 8.2–10.0)</option>
+                  <option value="methyl_orange">Methyl orange (pH 3.1–4.4)</option>
+                  <option value="methyl_red">Methyl red (pH 4.4–6.2)</option>
+                  <option value="litmus">Litmus (pH 5.0–8.0)</option>
+                </select>
+              </div>
+            </div>
+            <div class="ctrl-card">
+              <h4>Parameters</h4>
+              <div class="sldr-g">
+                <label>Base conc. (mol/dm³) <span id="lbl-bc">0.10</span></label>
+                <input type="range" min="5" max="30" value="10" step="1" oninput="document.getElementById('lbl-bc').textContent=(this.value/100).toFixed(2);updateTit()">
+              </div>
+              <div class="sldr-g">
+                <label>Volume of base (cm³) <span id="lbl-bv">25.0</span></label>
+                <input type="range" min="10" max="50" value="25" step="1" oninput="document.getElementById('lbl-bv').textContent=this.value+'.0';updateTit()">
+              </div>
+              <div class="sldr-g">
+                <label>Acid conc. (mol/dm³) <span id="lbl-ac">0.10</span></label>
+                <input type="range" min="5" max="30" value="10" step="1" oninput="document.getElementById('lbl-ac').textContent=(this.value/100).toFixed(2);updateTit()">
+              </div>
+              <div class="sldr-g">
+                <label>Acid added (cm³) <span id="lbl-av">0.0</span></label>
+                <input type="range" min="0" max="70" value="0" step="1" id="acid-slider" oninput="document.getElementById('lbl-av').textContent=this.value+'.0';updateTit()">
+              </div>
+            </div>
+            <div class="ctrl-card">
+              <h4>Controls</h4>
+              <button class="btn btn-teal" style="width:100%;margin-bottom:6px" onclick="autoTitrate()">▶ Auto-Titrate</button>
+              <button class="btn btn-out" style="width:100%;margin-bottom:6px" onclick="logTitReading()">📋 Log Reading</button>
+              <button class="btn" style="width:100%;background:var(--off);border:1.5px solid var(--border);color:var(--muted)" onclick="resetTit()">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="tit-bench">
+            <svg id="tit-apparatus" width="340" height="380" viewBox="0 0 340 380">
+              <defs>
+                <linearGradient id="acid-g" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#bfdbfe;stop-opacity:0.9"/>
+                  <stop offset="100%" style="stop-color:#93c5fd;stop-opacity:0.9"/>
+                </linearGradient>
+                <linearGradient id="base-g" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#bbf7d0;stop-opacity:0.85"/>
+                  <stop offset="100%" style="stop-color:#86efac;stop-opacity:0.85"/>
+                </linearGradient>
+              </defs>
+              <!-- Stand -->
+              <rect x="163" y="8" width="6" height="255" rx="3" fill="#9ca3af"/>
+              <rect x="60" y="260" width="190" height="7" rx="3.5" fill="#9ca3af"/>
+              <rect x="152" y="260" width="28" height="42" rx="2" fill="#9ca3af"/>
+              <!-- Clamp -->
+              <rect x="148" y="50" width="28" height="10" rx="5" fill="#6b7280"/>
+              <!-- Burette -->
+              <rect x="154" y="10" width="18" height="220" rx="5" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+              <!-- Burette liquid -->
+              <clipPath id="bClip"><rect x="155" y="11" width="16" height="218" rx="4"/></clipPath>
+              <rect id="bur-liq" x="155" y="11" width="16" height="0" fill="url(#acid-g)" clip-path="url(#bClip)"/>
+              <!-- Burette markings -->
+              <line x1="172" y1="30" x2="178" y2="30" stroke="#9ca3af" stroke-width="0.8"/>
+              <text x="180" y="33" font-size="8" fill="#9ca3af" font-family="monospace">0</text>
+              <line x1="172" y1="73" x2="180" y2="73" stroke="#9ca3af" stroke-width="0.8"/>
+              <text x="182" y="76" font-size="8" fill="#9ca3af" font-family="monospace">10</text>
+              <line x1="172" y1="116" x2="180" y2="116" stroke="#9ca3af" stroke-width="0.8"/>
+              <text x="182" y="119" font-size="8" fill="#9ca3af" font-family="monospace">20</text>
+              <line x1="172" y1="159" x2="180" y2="159" stroke="#9ca3af" stroke-width="0.8"/>
+              <text x="182" y="162" font-size="8" fill="#9ca3af" font-family="monospace">30</text>
+              <line x1="172" y1="202" x2="180" y2="202" stroke="#9ca3af" stroke-width="0.8"/>
+              <text x="182" y="205" font-size="8" fill="#9ca3af" font-family="monospace">40</text>
+              <!-- Burette tip -->
+              <path d="M156 230 L156 245 L161 253 L168 253 L173 245 L173 230 Z" fill="#e5e7eb" stroke="#d1d5db" stroke-width="1"/>
+              <!-- Tap -->
+              <rect x="148" y="235" width="30" height="9" rx="4.5" fill="#6b7280"/>
+              <!-- Animated drip -->
+              <ellipse id="tit-drop" cx="163" cy="258" rx="3" ry="4" fill="#93c5fd" opacity="0"/>
+              <!-- Conical flask -->
+              <path d="M108 290 L82 360 L222 360 L196 290 Z" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+              <rect x="135" y="268" width="30" height="24" rx="3" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+              <!-- Flask liquid -->
+              <clipPath id="fClip"><path d="M109 292 L84 358 L220 358 L194 292 Z"/></clipPath>
+              <rect id="fla-liq" x="84" y="318" width="136" height="40" fill="#f9a8d4" opacity="0.75" clip-path="url(#fClip)"/>
+              <!-- White tile -->
+              <rect x="62" y="360" width="180" height="12" rx="3" fill="white" stroke="#d1d5db" stroke-width="1"/>
+              <text x="152" y="378" font-size="8" fill="#9ca3af" text-anchor="middle" font-family="sans-serif">white tile</text>
+              <!-- pH meter device -->
+              <rect x="8" y="275" width="64" height="55" rx="7" fill="#1a2e24" stroke="#0a3d2e" stroke-width="1.5"/>
+              <rect x="14" y="281" width="52" height="28" rx="4" fill="#0d1f16"/>
+              <text id="ph-device" x="40" y="300" font-size="16" font-weight="bold" fill="#4ade80" text-anchor="middle" font-family="monospace">7.00</text>
+              <text x="40" y="313" font-size="6.5" fill="#6b7280" text-anchor="middle">pH METER</text>
+              <!-- EP marker -->
+              <g id="ep-mk" opacity="0">
+                <circle cx="230" cy="315" r="14" fill="#22a06b"/>
+                <text x="230" y="320" font-size="13" fill="white" text-anchor="middle">✓</text>
+              </g>
+            </svg>
+
+            <div class="ph-disp" style="width:100%;max-width:340px">
+              <div><div style="font-size:10px;color:var(--teal3);font-weight:600;margin-bottom:2px">pH READING</div>
+                <div class="ph-val" id="ph-big">7.00</div></div>
+              <span class="ph-chip ph-neut" id="ph-chip">Neutral</span>
+            </div>
+            <div class="ph-bar" style="width:100%;max-width:340px">
+              <div class="ph-track"><div class="ph-needle" id="ph-needle" style="left:50%"></div></div>
+              <div class="ph-scale"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span><span>14</span></div>
+            </div>
+
+            <div class="rxn-box" id="rxn-display" style="width:100%;max-width:340px">
+              HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l) &nbsp;|&nbsp; Ratio 1:1
+            </div>
+
+            <div class="curve-wrap" style="width:100%;max-width:340px">
+              <h4>Titration Curve</h4>
+              <canvas id="tit-curve" width="320" height="110"></canvas>
+            </div>
+          </div>
+
+          <div class="tit-controls">
+            <div class="ctrl-card">
+              <h4>Live Readings</h4>
+              <div class="metrics">
+                <div class="met-row"><span class="met-lbl">Acid added</span><span class="met-val" id="r-vol">0.0 cm³</span></div>
+                <div class="met-row"><span class="met-lbl">pH</span><span class="met-val" id="r-ph">7.00</span></div>
+                <div class="met-row"><span class="met-lbl">Equiv. Vol.</span><span class="met-val" id="r-ep">— cm³</span></div>
+                <div class="met-row"><span class="met-lbl">Acid conc.</span><span class="met-val" id="r-ac">— mol/dm³</span></div>
+                <div class="met-row"><span class="met-lbl">Mole ratio</span><span class="met-val" id="r-ratio">1:1</span></div>
+              </div>
+            </div>
+            <div class="ctrl-card">
+              <h4>Reading Log</h4>
+              <div class="log-box" id="tit-log"><div class="log-e">— start to log readings —</div></div>
+            </div>
+            <div class="ctrl-card">
+              <h4>Colour Guide</h4>
+              <div id="colour-ref" style="font-size:11px;color:var(--muted);margin-bottom:8px">Phenolphthalein: Pink (base) → Colourless (acid)</div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <div id="col-before" style="width:36px;height:36px;border-radius:8px;background:#f9a8d4;border:1.5px solid var(--border)"></div>
+                <span style="font-size:11px;color:var(--muted)">→ endpoint →</span>
+                <div id="col-after" style="width:36px;height:36px;border-radius:8px;background:#d1fae5;border:1.5px solid var(--border)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── QUALITATIVE ANALYSIS SIMULATION ── -->
+    <div id="sim-qualitative-block" style="display:none">
+      <div class="sim-layout">
+        <div class="sim-nav">
+          <div class="sim-nav-hdr">Qual. Steps</div>
+          <button class="sbtn active" onclick="gotoQStep(0,this)"><span class="snum2">1</span>PPE & Prep</button>
+          <button class="sbtn" onclick="gotoQStep(1,this)"><span class="snum2">2</span>Preliminary Tests</button>
+          <button class="sbtn" onclick="gotoQStep(2,this)"><span class="snum2">3</span>NaOH — Cation Test</button>
+          <button class="sbtn" onclick="gotoQStep(3,this)"><span class="snum2">4</span>NH₃ — Cation Confirm</button>
+          <button class="sbtn" onclick="gotoQStep(4,this)"><span class="snum2">5</span>Flame Test</button>
+          <button class="sbtn" onclick="gotoQStep(5,this)"><span class="snum2">6</span>Chloride Test</button>
+          <button class="sbtn" onclick="gotoQStep(6,this)"><span class="snum2">7</span>Sulphate Test</button>
+          <button class="sbtn" onclick="gotoQStep(7,this)"><span class="snum2">8</span>Carbonate Test</button>
+          <button class="sbtn" onclick="gotoQStep(8,this)"><span class="snum2">9</span>Gas Tests</button>
+          <button class="sbtn" onclick="gotoQStep(9,this)"><span class="snum2">10</span>Recording Results</button>
+        </div>
+        <div id="qualitative-step-content"></div>
+      </div>
+
+      <!-- INTERACTIVE QUAL ENGINE -->
+      <div class="qual-sim-wrap">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--ink);margin-bottom:1rem">🔬 Interactive Qualitative Analysis Engine
+          <span style="font-size:11px;color:var(--muted);font-family:'Sora',sans-serif;font-weight:400">— Select an ion and a reagent to see the reaction</span>
+        </h3>
+        <div class="qual-sim-layout">
+          <div>
+            <div class="obs-card" style="margin-bottom:10px">
+              <h4>Select Ion in Sample</h4>
+              <div class="test-btn-grid">
+                <button class="test-btn active" onclick="selectIon('Fe3+',this)">Fe³⁺ — Iron(III)</button>
+                <button class="test-btn" onclick="selectIon('Fe2+',this)">Fe²⁺ — Iron(II)</button>
+                <button class="test-btn" onclick="selectIon('Cu2+',this)">Cu²⁺ — Copper(II)</button>
+                <button class="test-btn" onclick="selectIon('Zn2+',this)">Zn²⁺ — Zinc</button>
+                <button class="test-btn" onclick="selectIon('Al3+',this)">Al³⁺ — Aluminium</button>
+                <button class="test-btn" onclick="selectIon('Ca2+',this)">Ca²⁺ — Calcium</button>
+                <button class="test-btn" onclick="selectIon('NH4+',this)">NH₄⁺ — Ammonium</button>
+                <button class="test-btn" onclick="selectIon('Na+',this)">Na⁺ — Sodium</button>
+                <button class="test-btn" onclick="selectIon('K+',this)">K⁺ — Potassium</button>
+              </div>
+            </div>
+            <div class="obs-card">
+              <h4>Select Reagent</h4>
+              <div class="test-btn-grid">
+                <button class="test-btn active" onclick="selectReagent('NaOH_dilute',this)">Dilute NaOH</button>
+                <button class="test-btn" onclick="selectReagent('NaOH_excess',this)">Excess NaOH</button>
+                <button class="test-btn" onclick="selectReagent('NH3_dilute',this)">Dilute NH₃</button>
+                <button class="test-btn" onclick="selectReagent('NH3_excess',this)">Excess NH₃</button>
+                <button class="test-btn" onclick="selectReagent('flame',this)">Flame Test</button>
+                <button class="test-btn" onclick="selectReagent('AgNO3',this)">AgNO₃ + HNO₃</button>
+                <button class="test-btn" onclick="selectReagent('BaCl2',this)">BaCl₂ + HCl</button>
+                <button class="test-btn" onclick="selectReagent('HCl_CO3',this)">HCl (CO₃²⁻ test)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANIMATED TEST TUBES CANVAS -->
+          <div class="qual-canvas" id="qual-canvas">
+            <div id="qual-reaction-display" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:1rem">
+              <div id="tt-svg-area" style="display:flex;gap:2rem;align-items:flex-end;justify-content:center"></div>
+              <div id="qual-reaction-text" style="text-align:center;font-size:12px;color:var(--ink3);max-width:380px;line-height:1.6"></div>
+            </div>
+          </div>
+
+          <div class="qual-obs-panel">
+            <div class="obs-card">
+              <h4>Current Observation</h4>
+              <div id="qual-obs-main" style="font-size:12.5px;color:var(--ink);line-height:1.65;min-height:60px">Select an ion and reagent to see the reaction.</div>
+            </div>
+            <div class="obs-card">
+              <h4>Ionic Equation</h4>
+              <div id="qual-ionic-eq" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink3);min-height:40px;line-height:1.8">—</div>
+            </div>
+            <div class="obs-card">
+              <h4>Inference</h4>
+              <div id="qual-inference" style="font-size:12px;color:var(--teal);font-weight:600;min-height:30px">—</div>
+            </div>
+            <div class="qual-info" id="qual-info-box">
+              <div class="qi-ion" id="qi-ion-name">Fe³⁺</div>
+              <div id="qi-summary">Reddish-brown gelatinous ppt with NaOH, insoluble in excess. Reddish-brown ppt with NH₃, also insoluble in excess. No flame colour.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ VIDEOS ══════════════════════ -->
+<div class="panel" id="panel-videos">
+<div class="wrap">
+  <div class="pg-title">Video Library</div>
+  <div class="pg-sub">Curated YouTube videos — Acid-Base Titration & Qualitative Analysis · WAEC practical demonstrations</div>
+
+  <div class="yt-layout">
+    <div class="yt-nav">
+      <div class="yt-nav-hdr">Video Categories</div>
+      <div class="yt-cat-hdr">🇳🇬 ⚗️ Titration — Nigerian WAEC</div>
+      <button class="yt-btn active" onclick="loadVideo(0,this)">
+        <div class="yt-info"><div class="yt-ttl">WAEC 2025 Titration Explained + Calculations</div><div class="yt-dur">Nigerian WAEC 2025</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(1,this)">
+        <div class="yt-info"><div class="yt-ttl">Pre-WAEC 2025 — Step-by-Step Titration</div><div class="yt-dur">Nigerian WAEC 2025</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(2,this)">
+        <div class="yt-info"><div class="yt-ttl">WAEC 2025 Titration — Full Video</div><div class="yt-dur">Nigerian WAEC 2025</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(3,this)">
+        <div class="yt-info"><div class="yt-ttl">WAEC 2023 Titration — The Logic Tutor</div><div class="yt-dur">HCl vs Na₂CO₃ Past Q</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(4,this)">
+        <div class="yt-info"><div class="yt-ttl">WAEC Alt. A Titration 2025 Final Revision</div><div class="yt-dur">Nigerian WAEC Marking Scheme</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(5,this)">
+        <div class="yt-info"><div class="yt-ttl">WAEC Chemistry Practical — Titration</div><div class="yt-dur">Nigerian Teacher Full Guide</div></div>
+      </button>
+      <div class="yt-cat-hdr">🇳🇬 🔬 Qualitative Analysis — Nigerian WAEC</div>
+      <button class="yt-btn" onclick="loadVideo(6,this)">
+        <div class="yt-info"><div class="yt-ttl">2025 WAEC Complete Qualitative Analysis</div><div class="yt-dur">Nigerian WAEC 2025 Full Guide</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(7,this)">
+        <div class="yt-info"><div class="yt-ttl">2025 WAEC Qualitative Analysis</div><div class="yt-dur">Cations, Anions & Gases</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(8,this)">
+        <div class="yt-info"><div class="yt-ttl">2024 WAEC Qual. Analysis — For Teachers</div><div class="yt-dur">Science Chef Academy</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(9,this)">
+        <div class="yt-info"><div class="yt-ttl">2024 WAEC Qual. Analysis — Live Session</div><div class="yt-dur">Science Chef Academy</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(10,this)">
+        <div class="yt-info"><div class="yt-ttl">2025 WAEC Top 2 Likely Qual. Questions</div><div class="yt-dur">Science Chef — Q&A</div></div>
+      </button>
+      <button class="yt-btn" onclick="loadVideo(11,this)">
+        <div class="yt-info"><div class="yt-ttl">2025 WAEC Alt. B Qualitative Analysis</div><div class="yt-dur">Science Chef — Q&A</div></div>
+      </button>
+    </div>
+
+    <div class="yt-main" id="yt-main">
+      <div class="yt-player">
+        <div class="yt-thumb-wrap" onclick="openYTVideo()">
+          <img id="yt-thumb-img" src="https://img.youtube.com/vi/PiHBvM0JbTQ/maxresdefault.jpg" alt="Video thumbnail" onerror="this.src='https://img.youtube.com/vi/PiHBvM0JbTQ/hqdefault.jpg'">
+          <div class="yt-play-btn"></div>
+        </div>
+        <a id="yt-open-link" href="https://www.youtube.com/watch?v=PiHBvM0JbTQ" target="_blank" rel="noopener" class="yt-open-btn">
+          <span>▶</span> Watch on YouTube (opens in new tab)
+        </a>
+      </div>
+      <div class="yt-meta">
+        <div style="background:#fff8e7;border-left:3px solid #f4a261;border-radius:6px;padding:9px 13px;font-size:12px;color:#7c4a00;margin-bottom:12px">
+          💡 <strong>Tip:</strong> Click the red button to open the video on YouTube in a new tab. Watch it alongside this lab guide for best results.
+        </div>
+        <div class="yt-title" id="yt-title">Acid-Base Titration — Introduction & Theory</div>
+        <div class="yt-desc" id="yt-desc">A comprehensive introduction to acid-base titration covering the principles, apparatus, and procedure as required for WAEC practical chemistry examinations.</div>
+        <div class="yt-tags" id="yt-tags">
+          <span class="yt-tag">Titration</span><span class="yt-tag">WAEC</span><span class="yt-tag">SS3 Chemistry</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ QUIZ ══════════════════════ -->
+<div class="panel" id="panel-quiz">
+<div class="wrap">
+  <div class="pg-title">WAEC Chemistry Quiz</div>
+  <div class="pg-sub">20 questions — Lab equipment, PPE, safety, quantitative & qualitative analysis · WAEC standard</div>
+  <div class="quiz-wrap">
+    <div class="quiz-main" id="quiz-container"></div>
+    <div class="quiz-sidebar">
+      <div class="score-card">
+        <div class="sc-lbl">Your Score</div>
+        <div class="score-big" id="q-score">0</div>
+        <div class="score-max">out of 20</div>
+        <div class="pb"><div class="pb-fill" id="q-pb" style="width:0%"></div></div>
+        <div class="score-msg" id="q-msg">Answer all questions then submit.</div>
+        <div class="prog-dots" id="q-dots"></div>
+      </div>
+      <div style="background:var(--white);border-radius:var(--r2);padding:1rem;box-shadow:var(--shadow)">
+        <button class="btn btn-teal" style="width:100%;margin-bottom:7px" onclick="submitQuiz()">Submit Answers</button>
+        <button class="btn btn-out" style="width:100%" onclick="resetQuiz()">↺ Reset Quiz</button>
+      </div>
+      <div style="background:var(--amber3);border-radius:var(--r);padding:12px;font-size:12px;color:#5c3a00;border-left:3px solid var(--gold2)">
+        <strong>💡 Exam Tip:</strong> For qualitative analysis questions, think: colour + physical state + solubility in excess reagent.
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+// ══════════════ TAB NAVIGATION ══════════════
+function showPanel(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='sim'){initSimSteps();updateTit();drawCurve();}
+  if(id==='quiz') initQuiz();
+}
+
+// ══════════════ SIM TYPE SWITCH ══════════════
+function switchSimType(type,btn){
+  document.getElementById('sim-titration-block').style.display=type==='titration'?'':'none';
+  document.getElementById('sim-qualitative-block').style.display=type==='qualitative'?'':'none';
+  document.querySelectorAll('.stype-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  initSimSteps();
+  if(type==='qualitative') initQualSim();
+}
+
+// ══════════════ TITRATION STEP DATA ══════════════
+const titStepData=[
+  {title:"Step 1: PPE & Safety Check",tag:"BEFORE YOU START",
+   desc:"Before entering the laboratory, the student puts on all required PPE: safety goggles to protect eyes from chemical splashes, a fully-buttoned white lab coat, nitrile gloves for chemical resistance, and closed-toe shoes. Hair is tied back. The bench is cleared. All glassware is inspected for cracks before use.",
+   obs:"All PPE in place before touching any chemical. Student inspects glassware for chips or cracks.",
+   note:"Wear your PPE as soon as you enter the lab — before you even touch any equipment.",
+   warn:"Never begin an experiment without safety goggles — one splash of acid can cause permanent eye damage."},
+  {title:"Step 2: Setting Up Retort Stand & Burette",tag:"APPARATUS SETUP",
+   desc:"The retort stand is placed on a flat, stable bench. The clamp is adjusted to hold the burette perfectly VERTICAL. A funnel is placed temporarily on top for filling — it will be removed before any readings are taken. The position is checked visually for vertical alignment.",
+   obs:"Burette hangs perfectly vertical. Student checks alignment. Position over white tile area.",
+   note:"Use a plumb line or check the clamp is parallel to the bench edge to ensure vertical alignment.",
+   warn:"The funnel MUST be removed before readings. Liquid in the funnel drains during titration giving falsely low readings."},
+  {title:"Step 3: Filling the Burette",tag:"FILLING PROCEDURE",
+   desc:"Rinse the burette 3× with distilled water, then 3× with the acid solution to prevent dilution. Using the funnel, fill above the 0.00 cm³ mark. Open the stopcock to expel all air bubbles from the tip. Adjust to exactly 0.00 cm³ by draining into a waste beaker. REMOVE the funnel.",
+   obs:"Bottom of meniscus at 0.00 cm³. Eyes level with the meniscus. Funnel removed. No air bubbles in tip.",
+   note:"Rinsing with the working solution prevents dilution of the acid — essential for accurate concentration.",
+   warn:"Never start with air bubbles in the tip — they cause significant reading errors when they dislodge."},
+  {title:"Step 4: Pipetting the Base into Flask",tag:"PIPETTING",
+   desc:"Rinse the 25 cm³ pipette 3× with distilled water, then 3× with the NaOH solution. Using the pipette filler (NEVER mouth), fill above the mark then adjust to exactly 25.0 cm³. Drain freely into the conical flask, touching the tip to the flask wall. Place a white tile under the flask.",
+   obs:"Exactly 25.0 cm³ of NaOH transferred. Small residue in tip is expected and calibrated for.",
+   note:"Flask is rinsed with distilled water only — NOT the analyte. Water does not change moles present.",
+   warn:"NEVER use mouth suction with a pipette — extremely dangerous with corrosive chemicals."},
+  {title:"Step 5: Adding Indicator",tag:"INDICATOR",
+   desc:"Add exactly 2–3 drops of the chosen indicator to the NaOH in the conical flask using a dropping pipette. Gently swirl. For phenolphthalein: solution turns PINK (confirms alkaline). For methyl orange: solution turns YELLOW. Ensure white tile is in position.",
+   obs:"Flask is pink (phenolphthalein) or yellow (methyl orange). Indicator colour confirms the nature of analyte.",
+   note:"Add 2–3 drops ONLY — too much indicator can affect the endpoint and is itself weakly acidic.",
+   warn:"State in WAEC that you placed a white tile under the flask — this is specifically marked by examiners."},
+  {title:"Step 6: Recording Initial Burette Reading",tag:"INITIAL READING",
+   desc:"Position eyes at exactly the SAME level as the meniscus to avoid parallax error. For colourless HCl: read from the BOTTOM of the curved meniscus. Record the initial reading to 2 decimal places (0.00 cm³). Record immediately in the results table.",
+   obs:"Initial reading = 0.00 cm³. Recorded to 2 decimal places. Funnel has been removed.",
+   note:"Always write readings to 2 decimal places: 0.00, 12.50, 24.65 — never as 0, 12.5, 24.7.",
+   warn:"Parallax error: reading from above gives a falsely LOW reading; from below gives falsely HIGH. Always align eyes with liquid surface."},
+  {title:"Step 7: Rough Titration",tag:"ROUGH TITRATION",
+   desc:"Open the stopcock and add acid QUICKLY while continuously swirling the flask. Stop as soon as the colour permanently disappears and does not return on swirling. Note rough titre (≈26.30 cm³). This value is NEVER used in calculation — only tells you where the endpoint approximately is.",
+   obs:"Rough titre ≈ 26.30 cm³. Colour discharged. Clearly labelled ROUGH in table and crossed out.",
+   note:"The rough titre allows you to add acid rapidly to ~24 cm³ in subsequent runs, then slow to single drops.",
+   warn:"NEVER use the rough titre in WAEC calculation — this is a common error that costs marks."},
+  {title:"Step 8: Accurate Titrations (Titre 1, 2, 3)",tag:"ACCURATE TITRATION",
+   desc:"Refill burette to 0.00 cm³, fresh 25.0 cm³ of base, fresh indicator. Add acid rapidly to within 2 cm³ of rough endpoint, then DROPWISE swirling between each drop. Endpoint = last drop causes PERMANENT colour change lasting 30 seconds. Repeat until CONCORDANT (within ±0.10 cm³).",
+   obs:"Titre 1 = 25.00 cm³, Titre 2 = 25.05 cm³. Difference = 0.05 cm³ ✓ concordant. Average = 25.025 cm³.",
+   note:"Three concordant readings are ideal. If two consecutive titres differ by >0.10 cm³, repeat.",
+   warn:"If you overshoot the endpoint, the titration is INVALID — restart with fresh base. Never add alkali back."},
+  {title:"Step 9: Detecting the Endpoint",tag:"ENDPOINT",
+   desc:"The endpoint is the LAST DROP that causes a PERMANENT colour change persisting for ≥30 seconds while swirling. For phenolphthalein: PINK → COLOURLESS permanently. Near the endpoint, each drop causes a temporary colour change that disappears on swirling — the real endpoint is when it does NOT return.",
+   obs:"One final drop → permanently colourless. Tap closed immediately. Final burette reading recorded.",
+   note:"Read the burette at once after closing the tap — before any solution can change.",
+   warn:"Do NOT confuse transient colour change with the real endpoint. Must be PERMANENT for 30 seconds."},
+  {title:"Step 10: WAEC Standard Calculation",tag:"CALCULATION",
+   desc:"Step 1: Write balanced equation, state mole ratio. Step 2: Identify values, convert volumes to dm³ (÷1000). Step 3: Apply C₁V₁/n₁ = C₂V₂/n₂. Step 4: Solve for unknown concentration with units. Average concordant titre = 25.025 cm³. C(NaOH) = 0.100 × 25.025/1000 ÷ (25.0/1000) = 0.1001 mol/dm³.",
+   obs:"C(NaOH) = 0.1001 mol/dm³. Error = 0.1% from expected 0.100 mol/dm³ — excellent accuracy.",
+   note:"WAEC marks awarded for: balanced equation, mole ratio, volumes in dm³, formula stated, correct substitution, correct answer with UNITS.",
+   warn:"ALWAYS include units (mol/dm³) in your final answer — missing units loses a mark in WAEC."}
+];
+
+// ══════════════ QUALITATIVE STEP DATA ══════════════
+const qualStepData=[
+  {title:"Step 1: PPE, Setup & Preliminary Tests",tag:"PREPARATION",
+   desc:"Put on full PPE. Place labelled sample solutions A, B, C, D in test tubes in a rack. BEFORE adding any reagent, observe and record: colour of solution, odour (waft test only — NEVER inhale directly), clarity (clear or turbid), and pH using test paper. These preliminary observations narrow down possible ions.",
+   obs:"Record colour, odour, and appearance FIRST. Blue colour suggests Cu²⁺. Colourless and odourless narrows possibilities.",
+   note:"Every test must use a FRESH test tube with a fresh portion of sample to avoid cross-contamination.",
+   warn:"NEVER smell a chemical directly. WAFT — wave your hand over the container to direct vapour to your nose."},
+  {title:"Step 2: Preliminary Physical Observations",tag:"PRELIMINARY",
+   desc:"Observe: (1) Colour — blue/green suggests transition metals; colourless may be Na⁺, K⁺, Ca²⁺, Mg²⁺, NH₄⁺, Al³⁺, Zn²⁺. (2) Use pH paper — acidic = H⁺ present; alkaline = OH⁻ or carbonate. (3) Waft test — pungent smell of NH₃ → NH₄⁺ present. (4) Clarity — turbid solution suggests insoluble precipitate or colloid.",
+   obs:"Record all preliminary observations systematically. Colour is very informative for transition metal cations.",
+   note:"Blue solution strongly suggests Cu²⁺. Yellow/orange solution suggests Fe³⁺ in some solutions. Green can suggest Fe²⁺.",
+   warn:"Do not assume — use preliminary tests to generate hypotheses, then confirm with specific chemical tests."},
+  {title:"Step 3: Test with Dilute NaOH — Cation Identification",tag:"CATION TEST (NaOH)",
+   desc:"Add dilute NaOH solution dropwise to a fresh sample portion. Observe precipitate colour and appearance carefully. Then add EXCESS NaOH — note if precipitate dissolves. Fe³⁺: reddish-brown ppt, insoluble in excess. Cu²⁺: pale blue ppt, insoluble in excess. Zn²⁺/Al³⁺: white ppt, DISSOLVES in excess (amphoteric). Fe²⁺: green ppt, turns brown on standing.",
+   obs:"Record: colour of ppt, appearance (gelatinous, curdy, flocculent), and whether it dissolves in excess NaOH.",
+   note:"Distinguish Zn²⁺ from Al³⁺ by testing with NH₃: Zn²⁺ ppt dissolves in excess NH₃; Al³⁺ ppt does NOT dissolve.",
+   warn:"Add NaOH DROPWISE first — adding too much at once may miss the initial precipitate colour change."},
+  {title:"Step 4: Test with NH₃ Solution — Cation Confirmation",tag:"CATION CONFIRM (NH₃)",
+   desc:"Add dilute ammonia solution (NH₃) to a fresh sample portion. Observe precipitate. Then add EXCESS NH₃. KEY: Cu²⁺ gives pale blue ppt that dissolves in excess to give a DEEP BLUE solution ([Cu(NH₃)₄]²⁺ — tetraamminecopper). Zn²⁺ white ppt dissolves to colourless. Al³⁺ white ppt is INSOLUBLE in excess NH₃. Fe³⁺ reddish-brown ppt insoluble.",
+   obs:"The deep blue solution with Cu²⁺ + excess NH₃ is unique and immediately confirms copper(II) ions.",
+   note:"Deep blue [Cu(NH₃)₄]²⁺ complex is unmistakable — highest-value qualitative test result to know for WAEC.",
+   warn:"NH₃ fumes are pungent and irritating. Work near fume cupboard or in a well-ventilated area."},
+  {title:"Step 5: Flame Test — Identifying Na⁺, K⁺, Ca²⁺",tag:"FLAME TEST",
+   desc:"Clean a nichrome/platinum wire loop with conc. HCl until NO colour change in the flame. Dip in sample, hold in the BLUE part of the Bunsen flame. Observe colour. Na⁺: persistent yellow/orange. K⁺: transient lilac/violet (view through blue cobalt glass to see through Na⁺). Ca²⁺: brick red. Cu²⁺: green/blue. CLEAN WIRE WITH HCl BETWEEN EACH SAMPLE.",
+   obs:"Record flame colour observed. Na⁺ is very persistent. K⁺ is fleeting — observe quickly and use cobalt glass.",
+   note:"Blue cobalt glass absorbs yellow light (Na⁺) allowing the lilac colour of K⁺ to be seen through it.",
+   warn:"Clean the wire with conc. HCl before EACH test — this is a required WAEC precaution worth marks."},
+  {title:"Step 6: Chloride Test (Cl⁻)",tag:"ANION TEST — Cl⁻",
+   desc:"Acidify a fresh sample with DILUTE HNO₃ (NOT HCl — this would introduce Cl⁻ giving a false positive). Add AgNO₃ solution. A WHITE CURDY precipitate (AgCl) confirms Cl⁻. CONFIRMATION: Add dilute NH₃ — AgCl dissolves. AgBr (pale yellow) is sparingly soluble. AgI (yellow) is insoluble. This distinguishes Cl⁻ from Br⁻ and I⁻.",
+   obs:"White curdy ppt formed with AgNO₃; dissolves in dilute NH₃ → confirms Cl⁻. Ionic eq: Ag⁺ + Cl⁻ → AgCl↓",
+   note:"The solubility of silver halides in NH₃ decreases: AgCl (soluble) > AgBr (slightly) > AgI (insoluble).",
+   warn:"Use dilute HNO₃ NOT HCl to acidify — adding HCl introduces Cl⁻ ions causing a FALSE POSITIVE."},
+  {title:"Step 7: Sulphate Test (SO₄²⁻)",tag:"ANION TEST — SO₄²⁻",
+   desc:"Add DILUTE HCl FIRST to acidify the sample (this removes interfering CO₃²⁻ and SO₃²⁻ which also precipitate with Ba²⁺). Then add BaCl₂ solution. A WHITE PRECIPITATE of BaSO₄ forms. CONFIRMATION: BaSO₄ is INSOLUBLE in excess dilute HCl. If precipitate dissolves in HCl, it was BaCO₃ (from CO₃²⁻) — not sulphate.",
+   obs:"White ppt (BaSO₄) forms; insoluble in excess dilute HCl → confirms SO₄²⁻. Ionic eq: Ba²⁺ + SO₄²⁻ → BaSO₄↓",
+   note:"Always add HCl FIRST before BaCl₂ — this is the most common WAEC error in sulphate testing.",
+   warn:"WITHOUT adding HCl first, CO₃²⁻ also gives a white ppt with Ba²⁺ (BaCO₃) giving a FALSE POSITIVE for SO₄²⁻."},
+  {title:"Step 8: Carbonate Test (CO₃²⁻)",tag:"ANION TEST — CO₃²⁻",
+   desc:"Add dilute hydrochloric acid to the sample in a test tube. Connect a delivery tube to a second test tube containing limewater [Ca(OH)₂]. If CO₃²⁻ is present, vigorous effervescence occurs producing colourless odourless CO₂ gas. The gas turns limewater MILKY WHITE (formation of CaCO₃ precipitate). Write both ionic equations.",
+   obs:"Effervescence observed. Gas turns limewater MILKY WHITE. Ionic eq: CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O; CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O",
+   note:"Say 'milky white' or 'chalky white' — NOT just 'white'. If excess CO₂ is passed through, limewater clears again.",
+   warn:"Use dilute HCl (not dilute H₂SO₄) to avoid precipitation of calcium sulphate which could block the delivery tube."},
+  {title:"Step 9: Gas Tests",tag:"GAS TESTS",
+   desc:"When gas is evolved, identify it with the correct test: H₂ = burning splint → squeaky pop. O₂ = glowing splint → relights. CO₂ = limewater → milky. NH₃ = damp red litmus → turns blue. Cl₂ = damp litmus → bleaches white. SO₂ = acidified K₂Cr₂O₇ paper → orange to green. All test papers MUST be DAMP — moisture is required for the chemical reaction.",
+   obs:"Hold damp test paper at the mouth of the test tube without blocking it. Record the specific colour change observed.",
+   note:"H₂S turns lead(II) acetate paper black (PbS). This distinguishes H₂S from other gases.",
+   warn:"Cl₂, SO₂, H₂S, and NH₃ are toxic gases — all these tests MUST be done near a fume cupboard."},
+  {title:"Step 10: Recording Results Systematically",tag:"RECORDING RESULTS",
+   desc:"Record all results in a THREE-COLUMN observation table: (1) Test Performed | (2) Observation | (3) Inference. Write down EXACTLY what was observed — colour, physical state, whether ppt dissolves in excess. Inferences should be stated cautiously: 'Fe³⁺ likely present' then 'Fe³⁺ confirmed' after a second confirmatory test. Write ionic equations for all ppt reactions.",
+   obs:"The three-column table is compulsory in WAEC practicals. Marks are awarded for correct observation, inference, and ionic equations.",
+   note:"Never write 'no reaction' — write 'no precipitate formed' or 'solution remained clear and colourless'.",
+   warn:"Do not state an inference without a supporting observation. All inferences must be justified by the test result."}
+];
+
+// ══════════════ STEP RENDERING ══════════════
+let tsInit=false;
+function initSimSteps(){
+  if(tsInit)return; tsInit=true;
+  renderSteps('titration-step-content',titStepData,'tStep');
+  renderSteps('qualitative-step-content',qualStepData,'qStep');
+}
+
+function renderSteps(contId,data,prefix){
+  const c=document.getElementById(contId); if(!c||c.children.length)return;
+  data.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='step-wrap'+(i===0?' active':'');
+    d.id=prefix+i;
+    d.innerHTML=`<div class="step-card">
+      <div class="step-hdr"><span class="step-tag">${s.tag}</span><h3>${s.title}</h3></div>
+      <div class="step-body">
+        <div class="step-diag">${buildStepSVG(i,prefix)}</div>
+        <p class="step-desc">${s.desc}</p>
+        <div class="step-obs"><strong>📋 OBSERVATION</strong>${s.obs}</div>
+        <div class="step-note"><strong>✅ Good Practice: </strong>${s.note}</div>
+        <div class="step-warn"><strong>⚠️ WARNING: </strong>${s.warn}</div>
+        <div class="nav-btns">
+          ${i>0?`<button class="btn btn-out" onclick="nav${prefix==='tStep'?'T':'Q'}Step(${i-1})">← Previous</button>`:''}
+          ${i<data.length-1?`<button class="btn btn-teal" onclick="nav${prefix==='tStep'?'T':'Q'}Step(${i+1})">Next Step →</button>`:`<button class="btn btn-gold">✓ Simulation Complete!</button>`}
+        </div>
+      </div></div>`;
+    c.appendChild(d);
+  });
+}
+
+let curT=0,curQ=0;
+function gotoTStep(i,btn){
+  document.getElementById('tStep'+curT)?.classList.remove('active');
+  curT=i; document.getElementById('tStep'+i)?.classList.add('active');
+  document.querySelectorAll('#sim-titration-block .sbtn').forEach((b,j)=>{b.classList.toggle('active',j===i);if(j<i)b.classList.add('done');else b.classList.remove('done');});
+}
+function gotoQStep(i,btn){
+  document.getElementById('qStep'+curQ)?.classList.remove('active');
+  curQ=i; document.getElementById('qStep'+i)?.classList.add('active');
+  document.querySelectorAll('#sim-qualitative-block .sbtn').forEach((b,j)=>{b.classList.toggle('active',j===i);if(j<i)b.classList.add('done');else b.classList.remove('done');});
+}
+function navTStep(i){gotoTStep(i,null);}
+function navQStep(i){gotoQStep(i,null);}
+
+function buildStepSVG(i,prefix){
+  const col=['#bfdbfe','#d8f3dc','#fce7f3','#fef3c7','#ede9fe','#fde8e4','#d8f3dc','#dbeafe','#fef9c3','#e8f7f7'];
+  const ic=['🥽','🧪','💧','🔬','🎨','📏','⚗️','✅','🎯','📐'];
+  const c=col[i%col.length];
+  return`<svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+    <rect width="480" height="260" fill="${c}" opacity="0.5" rx="8"/>
+    <!-- Lab bench -->
+    <rect x="0" y="210" width="480" height="50" fill="#c8a876" rx="0"/>
+    <rect x="0" y="205" width="480" height="7" fill="#a07840"/>
+    <!-- Stand rod -->
+    <rect x="218" y="20" width="6" height="195" rx="3" fill="#9ca3af"/>
+    <rect x="160" y="208" width="132" height="6" rx="3" fill="#9ca3af"/>
+    <!-- Burette -->
+    <rect x="208" y="22" width="18" height="180" rx="5" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+    <rect x="209" y="23" width="16" height="${60+i*12}" fill="rgba(147,197,253,0.8)" clip-path="url(#sc${i})"/>
+    <clipPath id="sc${i}"><rect x="209" y="23" width="16" height="178"/></clipPath>
+    <!-- Tap -->
+    <rect x="202" y="197" width="30" height="9" rx="4.5" fill="#6b7280"/>
+    <!-- Flask -->
+    <path d="M160 185 L138 235 L238 235 L216 185 Z" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+    <rect x="174" y="164" width="30" height="23" rx="3" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+    <clipPath id="fc${i}"><path d="M161 187 L140 233 L236 233 L214 187 Z"/></clipPath>
+    <rect x="140" y="205" width="96" height="28" fill="${i<5?'rgba(249,168,212,0.7)':'rgba(209,250,229,0.7)'}" clip-path="url(#fc${i})"/>
+    <!-- White tile -->
+    <rect x="118" y="235" width="140" height="8" rx="2" fill="white" stroke="#d1d5db" stroke-width="1"/>
+    <!-- Step icon -->
+    <circle cx="380" cy="80" r="40" fill="white" opacity="0.85"/>
+    <text x="380" y="93" font-size="32" text-anchor="middle">${ic[i]}</text>
+    <!-- Step number -->
+    <circle cx="380" cy="160" r="22" fill="${prefix==='tStep'?'#0a9396':'#2d6a4f'}"/>
+    <text x="380" y="165" font-size="13" fill="white" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700">Step ${i+1}</text>
+    <!-- PPE icons for step 0 -->
+    ${i===0?`<text x="60" y="90" font-size="28">🥽</text><text x="100" y="90" font-size="28">🥼</text><text x="140" y="90" font-size="28">🧤</text>`:''}
+  </svg>`;
+}
+
+// ══════════════ TITRATION PHYSICS ENGINE ══════════════
+let titCurveData=[], autoTimer=null;
+
+const reactions={
+  'HCl,1+NaOH,1':'HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l) | Ratio 1:1',
+  'HCl,1+KOH,1':'HCl(aq) + KOH(aq) → KCl(aq) + H₂O(l) | Ratio 1:1',
+  'HCl,1+Ca(OH)2,2':'2HCl(aq) + Ca(OH)₂(aq) → CaCl₂(aq) + 2H₂O(l) | Ratio 2:1',
+  'HCl,1+NH3,1':'HCl(aq) + NH₃(aq) → NH₄Cl(aq) | Ratio 1:1',
+  'HCl,1+Na2CO3,2':'2HCl(aq) + Na₂CO₃(aq) → 2NaCl + H₂O + CO₂↑ | Ratio 2:1',
+  'HCl,1+NaHCO3,1':'HCl(aq) + NaHCO₃(aq) → NaCl + H₂O + CO₂↑ | Ratio 1:1',
+  'HCl,1+K2CO3,2':'2HCl(aq) + K₂CO₃(aq) → 2KCl + H₂O + CO₂↑ | Ratio 2:1',
+  'HCl,1+Mg(OH)2,2':'2HCl(aq) + Mg(OH)₂ → MgCl₂(aq) + 2H₂O(l) | Ratio 2:1',
+  'H2SO4,2+NaOH,1':'H₂SO₄(aq) + 2NaOH(aq) → Na₂SO₄(aq) + 2H₂O(l) | Ratio 1:2',
+  'H2SO4,2+KOH,1':'H₂SO₄(aq) + 2KOH(aq) → K₂SO₄(aq) + 2H₂O(l) | Ratio 1:2',
+  'H2SO4,2+Ca(OH)2,2':'H₂SO₄(aq) + Ca(OH)₂(aq) → CaSO₄(s) + 2H₂O(l) | Ratio 1:1',
+  'H2SO4,2+Na2CO3,2':'H₂SO₄(aq) + Na₂CO₃(aq) → Na₂SO₄ + H₂O + CO₂↑ | Ratio 1:1',
+  'H2SO4,2+NH3,1':'H₂SO₄(aq) + 2NH₃(aq) → (NH₄)₂SO₄(aq) | Ratio 1:2',
+  'HNO3,1+NaOH,1':'HNO₃(aq) + NaOH(aq) → NaNO₃(aq) + H₂O(l) | Ratio 1:1',
+  'CH3COOH,1+NaOH,1':'CH₃COOH(aq) + NaOH(aq) → CH₃COONa(aq) + H₂O(l) | Ratio 1:1',
+  'H3PO4,3+NaOH,1':'H₃PO₄(aq) + 3NaOH(aq) → Na₃PO₄(aq) + 3H₂O(l) | Ratio 1:3',
+  'H2C2O4,2+NaOH,1':'H₂C₂O₄(aq) + 2NaOH(aq) → Na₂C₂O₄(aq) + 2H₂O(l) | Ratio 1:2',
+};
+
+const indColours={
+  phenolphthalein:{acid:{fill:'#d1fae5',op:0.6},base:{fill:'#f9a8d4',op:0.8},name:'Phenolphthalein: Pink (basic) → Colourless (acid)',cb:'#f9a8d4',ca:'#d1fae5'},
+  methyl_orange:{acid:{fill:'#fca5a5',op:0.75},base:{fill:'#fef08a',op:0.75},name:'Methyl orange: Red (acid) → Yellow (base)',cb:'#fef08a',ca:'#fca5a5'},
+  methyl_red:{acid:{fill:'#fca5a5',op:0.75},base:{fill:'#fef08a',op:0.65},name:'Methyl red: Red (acid) → Yellow (base)',cb:'#fef08a',ca:'#fca5a5'},
+  litmus:{acid:{fill:'#fca5a5',op:0.7},base:{fill:'#c7d2fe',op:0.7},name:'Litmus: Red (acid) → Blue (base)',cb:'#c7d2fe',ca:'#fca5a5'},
+};
+
+function calcPH(nBase,nAcid,vol){
+  if(vol===0)return 7;
+  const diff=nBase-nAcid;
+  if(Math.abs(diff)<1e-9)return 7;
+  if(diff>0)return Math.min(14,14+Math.log10(diff/vol));
+  return Math.max(0,-Math.log10(-diff/vol));
+}
+
+function updateTit(){
+  const aArr=document.getElementById('acid-sel').value.split(',');
+  const bArr=document.getElementById('base-sel').value.split(',');
+  const aName=aArr[0],aN=parseInt(aArr[1]);
+  const bName=bArr[0],bN=parseInt(bArr[1]);
+  const ind=document.getElementById('ind-sel').value;
+  const bConc=parseFloat(document.getElementById('lbl-bc').textContent);
+  const bVol=parseFloat(document.getElementById('lbl-bv').textContent);
+  const aConc=parseFloat(document.getElementById('lbl-ac').textContent);
+  const aVol=parseFloat(document.getElementById('acid-slider').value);
+
+  const nBase=bConc*bVol*bN, nAcid=aConc*aVol*aN, totalVol=bVol+aVol;
+  const ph=calcPH(nBase,nAcid,totalVol);
+  const phR=Math.round(ph*100)/100;
+  const epVol=(bConc*bVol*bN)/(aConc*aN);
+
+  // Update displays
+  document.getElementById('ph-big').textContent=phR.toFixed(2);
+  document.getElementById('ph-device').textContent=phR.toFixed(2);
+  document.getElementById('r-ph').textContent=phR.toFixed(2);
+  document.getElementById('r-vol').textContent=aVol.toFixed(1)+' cm³';
+  document.getElementById('r-ep').textContent=epVol.toFixed(2)+' cm³';
+  document.getElementById('r-ratio').textContent=aN+':'+bN;
+
+  if(aVol>0){
+    const cNaOH=(bConc*bVol*bN)/(epVol);
+    document.getElementById('r-ac').textContent=cNaOH.toFixed(4)+' mol/dm³';
+  }
+
+  // pH needle + chip
+  document.getElementById('ph-needle').style.left=Math.min(100,(ph/14)*100)+'%';
+  const chip=document.getElementById('ph-chip');
+  if(ph<6.5){chip.textContent='Acidic';chip.className='ph-chip ph-acid';}
+  else if(ph>7.5){chip.textContent='Basic';chip.className='ph-chip ph-base';}
+  else{chip.textContent='Neutral';chip.className='ph-chip ph-neut';}
+
+  // Burette fill
+  const bFill=Math.min(218,(aVol/70)*218);
+  document.getElementById('bur-liq').setAttribute('height',bFill);
+
+  // Flask colour based on pH + indicator
+  const ic=indColours[ind];
+  const flaskEl=document.getElementById('fla-liq');
+  let flaskCol;
+  if(ind==='phenolphthalein'){
+    if(ph>9)flaskCol={fill:'#f9a8d4',op:0.8};
+    else if(ph>8.2)flaskCol={fill:'#fce7f3',op:0.6};
+    else flaskCol={fill:'#d1fae5',op:0.5};
+  }else if(ind==='methyl_orange'||ind==='methyl_red'){
+    if(ph<3.1)flaskCol={fill:'#fca5a5',op:0.8};
+    else if(ph<4.4)flaskCol={fill:'#fdba74',op:0.7};
+    else flaskCol={fill:'#fef08a',op:0.7};
+  }else{
+    if(ph<6)flaskCol={fill:'#fca5a5',op:0.7};
+    else if(ph>8)flaskCol={fill:'#c7d2fe',op:0.7};
+    else flaskCol={fill:'#d1fae5',op:0.5};
+  }
+  flaskEl.setAttribute('fill',flaskCol.fill);
+  flaskEl.setAttribute('opacity',flaskCol.op);
+
+  // EP marker
+  document.getElementById('ep-mk').style.opacity=(Math.abs(aVol-epVol)<0.8)?'1':'0';
+
+  // Reaction display
+  const rKey=aName+','+aN+'+'+bName+','+bN;
+  const rText=reactions[rKey]||`${aName}(aq) + ${bName}(aq) → Salt(aq) + H₂O(l) | Ratio ${aN}:${bN}`;
+  document.getElementById('rxn-display').textContent=rText;
+
+  // Colour reference
+  document.getElementById('colour-ref').textContent=ic.name;
+  document.getElementById('col-before').style.background=ic.cb;
+  document.getElementById('col-after').style.background=ic.ca;
+
+  // Curve
+  if(!titCurveData.find(d=>d.v===aVol)){
+    titCurveData.push({v:aVol,ph:phR});
+    titCurveData.sort((a,b)=>a.v-b.v);
+  }
+  drawCurve();
+}
+
+function drawCurve(){
+  const canvas=document.getElementById('tit-curve');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d'),W=320,H=110,pad=28;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#e5e7eb';ctx.lineWidth=0.5;
+  for(let i=0;i<=14;i+=2){
+    const y=pad+(1-i/14)*(H-pad*1.1);
+    ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-8,y);ctx.stroke();
+    ctx.fillStyle='#9ca3af';ctx.font='8px monospace';ctx.fillText(i,3,y+3);
+  }
+  ctx.fillStyle='#9ca3af';ctx.font='8px sans-serif';
+  ctx.fillText('pH',2,14);ctx.fillText('V acid (cm³) →',W-100,H-2);
+  // EP line
+  const aConc=parseFloat(document.getElementById('lbl-ac').textContent);
+  const bConc=parseFloat(document.getElementById('lbl-bc').textContent);
+  const bVol=parseFloat(document.getElementById('lbl-bv').textContent);
+  const aN=parseInt(document.getElementById('acid-sel').value.split(',')[1]);
+  const bN=parseInt(document.getElementById('base-sel').value.split(',')[1]);
+  const epV=(bConc*bVol*bN)/(aConc*aN);
+  const epX=pad+(epV/70)*(W-pad-8);
+  ctx.strokeStyle='#f87171';ctx.lineWidth=1;ctx.setLineDash([4,3]);
+  ctx.beginPath();ctx.moveTo(epX,2);ctx.lineTo(epX,H-12);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#f87171';ctx.font='8px sans-serif';ctx.fillText('EP',epX+2,12);
+  if(titCurveData.length>1){
+    ctx.beginPath();ctx.strokeStyle='#0a9396';ctx.lineWidth=2;
+    titCurveData.forEach((d,i)=>{
+      const x=pad+(d.v/70)*(W-pad-8),y=pad+(1-d.ph/14)*(H-pad*1.1);
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+  }
+}
+
+function logTitReading(){
+  const aVol=parseFloat(document.getElementById('acid-slider').value);
+  const ph=parseFloat(document.getElementById('ph-big').textContent);
+  const aConc=parseFloat(document.getElementById('lbl-ac').textContent);
+  const bConc=parseFloat(document.getElementById('lbl-bc').textContent);
+  const bVol=parseFloat(document.getElementById('lbl-bv').textContent);
+  const aN=parseInt(document.getElementById('acid-sel').value.split(',')[1]);
+  const bN=parseInt(document.getElementById('base-sel').value.split(',')[1]);
+  const ep=(bConc*bVol*bN)/(aConc*aN);
+  const isEP=Math.abs(aVol-ep)<0.8;
+  const log=document.getElementById('tit-log');
+  if(log.children[0]?.textContent.includes('start'))log.innerHTML='';
+  const d=document.createElement('div');
+  d.className='log-e'+(isEP?' ep':'');
+  d.textContent=`V=${aVol.toFixed(1)} | pH=${ph.toFixed(2)}${isEP?' ← ENDPOINT!':''}`;
+  log.appendChild(d);log.scrollTop=log.scrollHeight;
+}
+
+function autoTitrate(){
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;return;}
+  const sl=document.getElementById('acid-slider');
+  sl.value=0;document.getElementById('lbl-av').textContent='0.0';
+  titCurveData=[];
+  let v=0;
+  autoTimer=setInterval(()=>{
+    v++;sl.value=v;document.getElementById('lbl-av').textContent=v+'.0';
+    updateTit();if(v>=70){clearInterval(autoTimer);autoTimer=null;}
+  },90);
+}
+
+function resetTit(){
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+  document.getElementById('acid-slider').value=0;
+  document.getElementById('lbl-av').textContent='0.0';
+  titCurveData=[];updateTit();
+  document.getElementById('tit-log').innerHTML='<div class="log-e">— start to log readings —</div>';
+}
+
+// ══════════════ QUALITATIVE ANALYSIS ENGINE ══════════════
+const qualData={
+  'Fe3+':{
+    summary:'Reddish-brown gelatinous ppt with NaOH; insoluble in excess. Same with NH₃. No flame colour. Positive for Fe³⁺.',
+    'NaOH_dilute':{obs:'Reddish-brown gelatinous precipitate forms',eq:'Fe³⁺ + 3OH⁻ → Fe(OH)₃↓',inf:'Fe³⁺ likely present',pptCol:'#a16207',pptOp:0.9,label:'Fe(OH)₃↓'},
+    'NaOH_excess':{obs:'Reddish-brown precipitate remains; insoluble in excess NaOH',eq:'Fe(OH)₃ does not dissolve in excess NaOH',inf:'Fe³⁺ confirmed (not Zn²⁺/Al³⁺)',pptCol:'#a16207',pptOp:0.9,label:'Insoluble'},
+    'NH3_dilute':{obs:'Reddish-brown gelatinous precipitate forms',eq:'Fe³⁺ + 3NH₃ + 3H₂O → Fe(OH)₃↓ + 3NH₄⁺',inf:'Fe³⁺ likely present',pptCol:'#a16207',pptOp:0.9,label:'Fe(OH)₃↓'},
+    'NH3_excess':{obs:'Precipitate remains; insoluble in excess NH₃',eq:'Fe(OH)₃ is insoluble in excess NH₃',inf:'Fe³⁺ confirmed',pptCol:'#a16207',pptOp:0.9,label:'Insoluble'},
+    'flame':{obs:'No characteristic flame colour',eq:'—',inf:'No alkali/alkaline earth metal',flame:'none',label:'No colour'},
+    'AgNO3':{obs:'No white ppt (not a halide test)',eq:'—',inf:'Not testing for halide anions here',pptCol:'transparent',label:'No ppt'},
+    'BaCl2':{obs:'No precipitate (no sulphate in this cation test)',eq:'—',inf:'Cation test only',pptCol:'transparent',label:'No ppt'},
+    'HCl_CO3':{obs:'No effervescence (no carbonate)',eq:'—',inf:'Carbonate absent',pptCol:'transparent',label:'No gas'},
+  },
+  'Fe2+':{
+    summary:'Green gelatinous ppt with NaOH; insoluble in excess; ppt turns brown on standing (oxidation to Fe³⁺). No flame.',
+    'NaOH_dilute':{obs:'Green gelatinous precipitate forms; turns brown on standing in air',eq:'Fe²⁺ + 2OH⁻ → Fe(OH)₂↓',inf:'Fe²⁺ likely present',pptCol:'#166534',pptOp:0.8,label:'Fe(OH)₂↓ green'},
+    'NaOH_excess':{obs:'Green ppt remains; turns reddish-brown on standing (oxidised)',eq:'4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃',inf:'Fe²⁺ present; note colour change to confirm',pptCol:'#854d0e',pptOp:0.85,label:'→ Brown (air)'},
+    'NH3_dilute':{obs:'Green gelatinous precipitate forms',eq:'Fe²⁺ + 2NH₃ + 2H₂O → Fe(OH)₂↓ + 2NH₄⁺',inf:'Fe²⁺ likely present',pptCol:'#166534',pptOp:0.8,label:'Green ppt'},
+    'NH3_excess':{obs:'Green precipitate; insoluble in excess NH₃',eq:'Fe(OH)₂ does not dissolve in excess NH₃',inf:'Fe²⁺ confirmed',pptCol:'#166534',pptOp:0.8,label:'Insoluble'},
+    'flame':{obs:'No characteristic flame colour',eq:'—',inf:'No alkali metal',flame:'none',label:'No colour'},
+    'AgNO3':{obs:'No relevant precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'BaCl2':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'HCl_CO3':{obs:'No effervescence',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+  },
+  'Cu2+':{
+    summary:'Pale blue ppt with NaOH; insoluble in excess. Pale blue ppt with NH₃ but DISSOLVES in excess NH₃ → DEEP BLUE solution [Cu(NH₃)₄]²⁺. No flame in standard test.',
+    'NaOH_dilute':{obs:'Pale blue gelatinous precipitate forms',eq:'Cu²⁺ + 2OH⁻ → Cu(OH)₂↓',inf:'Cu²⁺ likely present',pptCol:'#1e40af',pptOp:0.6,label:'Cu(OH)₂↓ pale blue'},
+    'NaOH_excess':{obs:'Pale blue precipitate; insoluble in excess NaOH',eq:'Cu(OH)₂ does not dissolve in excess NaOH',inf:'Cu²⁺ confirmed (NaOH cannot dissolve it)',pptCol:'#1e40af',pptOp:0.6,label:'Insoluble'},
+    'NH3_dilute':{obs:'Pale blue gelatinous precipitate forms',eq:'Cu²⁺ + 2NH₃ + 2H₂O → Cu(OH)₂↓ + 2NH₄⁺',inf:'Cu²⁺ likely present',pptCol:'#1e40af',pptOp:0.6,label:'Pale blue ppt'},
+    'NH3_excess':{obs:'Precipitate dissolves → deep BLUE solution! [Cu(NH₃)₄]²⁺ complex forms',eq:'Cu(OH)₂ + 4NH₃ → [Cu(NH₃)₄]²⁺ + 2OH⁻',inf:'Cu²⁺ CONFIRMED — deep blue is unique to copper',pptCol:'#1e3a8a',pptOp:0.95,label:'DEEP BLUE soln ✓'},
+    'flame':{obs:'Green/blue-green flame colour',eq:'—',inf:'Cu²⁺ present',flame:'#22c55e',label:'Green/Blue-green'},
+    'AgNO3':{obs:'No relevant precipitate (cation test)',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'BaCl2':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'HCl_CO3':{obs:'No effervescence',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+  },
+  'Zn2+':{
+    summary:'White ppt with NaOH; DISSOLVES in excess NaOH (amphoteric). White ppt with NH₃; DISSOLVES in excess NH₃ to colourless solution. No flame colour.',
+    'NaOH_dilute':{obs:'White precipitate forms',eq:'Zn²⁺ + 2OH⁻ → Zn(OH)₂↓',inf:'Zn²⁺, Al³⁺, or Pb²⁺ possible',pptCol:'#e5e7eb',pptOp:0.95,label:'Zn(OH)₂↓ white'},
+    'NaOH_excess':{obs:'White precipitate DISSOLVES to give a colourless solution (amphoteric)',eq:'Zn(OH)₂ + 2OH⁻ → [Zn(OH)₄]²⁻',inf:'Zn²⁺ or Al³⁺ (both amphoteric)',pptCol:'rgba(200,230,220,0.4)',pptOp:0.4,label:'Dissolves → colourless'},
+    'NH3_dilute':{obs:'White precipitate forms',eq:'Zn²⁺ + 2NH₃ + 2H₂O → Zn(OH)₂↓ + 2NH₄⁺',inf:'Zn²⁺, Al³⁺ possible',pptCol:'#e5e7eb',pptOp:0.95,label:'White ppt'},
+    'NH3_excess':{obs:'White precipitate DISSOLVES to give a colourless solution',eq:'Zn(OH)₂ + 4NH₃ → [Zn(NH₃)₄]²⁺ + 2OH⁻',inf:'Zn²⁺ confirmed (Al³⁺ ppt stays — does NOT dissolve in excess NH₃)',pptCol:'rgba(200,230,220,0.4)',pptOp:0.4,label:'Dissolves colourless ✓'},
+    'flame':{obs:'No characteristic flame colour observed',eq:'—',inf:'No alkali/alkaline earth metal',flame:'none',label:'No colour'},
+    'AgNO3':{obs:'No relevant precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'BaCl2':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'HCl_CO3':{obs:'No effervescence',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+  },
+  'Al3+':{
+    summary:'White gelatinous ppt with NaOH; DISSOLVES in excess NaOH (amphoteric). White gelatinous ppt with NH₃; INSOLUBLE in excess NH₃ (differs from Zn²⁺). No flame.',
+    'NaOH_dilute':{obs:'White gelatinous precipitate forms',eq:'Al³⁺ + 3OH⁻ → Al(OH)₃↓',inf:'Al³⁺, Zn²⁺, or Pb²⁺ possible',pptCol:'#e5e7eb',pptOp:0.95,label:'Al(OH)₃↓ white gel.'},
+    'NaOH_excess':{obs:'White gelatinous precipitate DISSOLVES to colourless solution (amphoteric)',eq:'Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻',inf:'Al³⁺ or Zn²⁺ (both dissolve in excess NaOH)',pptCol:'rgba(200,230,220,0.3)',pptOp:0.3,label:'Dissolves → colourless'},
+    'NH3_dilute':{obs:'White gelatinous precipitate forms',eq:'Al³⁺ + 3NH₃ + 3H₂O → Al(OH)₃↓ + 3NH₄⁺',inf:'Al³⁺ or Zn²⁺ possible',pptCol:'#e5e7eb',pptOp:0.95,label:'White gelatinous ppt'},
+    'NH3_excess':{obs:'White gelatinous precipitate REMAINS — insoluble in excess NH₃',eq:'Al(OH)₃ does not dissolve in excess NH₃',inf:'Al³⁺ CONFIRMED (Zn²⁺ would dissolve here)',pptCol:'#e5e7eb',pptOp:0.95,label:'Insoluble → Al³⁺ ✓'},
+    'flame':{obs:'No characteristic flame colour',eq:'—',inf:'No alkali/alkaline earth metal',flame:'none',label:'No colour'},
+    'AgNO3':{obs:'No relevant precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'BaCl2':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'HCl_CO3':{obs:'No effervescence',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+  },
+  'Ca2+':{
+    summary:'White precipitate with concentrated NaOH (but not dilute). No precipitate with NH₃. Brick red flame test — KEY identifier.',
+    'NaOH_dilute':{obs:'No precipitate with dilute NaOH (Ca(OH)₂ is slightly soluble)',eq:'Ca²⁺ + 2OH⁻ → Ca(OH)₂ (slightly soluble — may not precipitate)',inf:'Ca²⁺ not ruled out; use flame test to confirm',pptCol:'transparent',pptOp:0.2,label:'No/faint ppt'},
+    'NaOH_excess':{obs:'No precipitate (Ca(OH)₂ remains in solution)',eq:'—',inf:'Flame test required to identify Ca²⁺',pptCol:'transparent',pptOp:0.1,label:'No precipitate'},
+    'NH3_dilute':{obs:'No precipitate with ammonia solution',eq:'—',inf:'Cannot identify Ca²⁺ by NH₃ test',pptCol:'transparent',pptOp:0.1,label:'No precipitate'},
+    'NH3_excess':{obs:'No precipitate with excess ammonia',eq:'—',inf:'Use flame test to confirm Ca²⁺',pptCol:'transparent',pptOp:0.1,label:'No precipitate'},
+    'flame':{obs:'BRICK RED flame colour — persistent',eq:'—',inf:'Ca²⁺ CONFIRMED — brick red is diagnostic',flame:'#dc2626',label:'BRICK RED ✓'},
+    'AgNO3':{obs:'No relevant precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'BaCl2':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'HCl_CO3':{obs:'No effervescence',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+  },
+  'NH4+':{
+    summary:'No precipitate with NaOH or NH₃ directly. On WARMING with NaOH: pungent gas (NH₃) evolved, turns damp red litmus blue. No flame.',
+    'NaOH_dilute':{obs:'No precipitate. On warming: pungent gas evolves, turns damp red litmus paper BLUE — confirms NH₃',eq:'NH₄⁺ + OH⁻ → NH₃↑ + H₂O (on warming)',inf:'NH₄⁺ present',pptCol:'transparent',pptOp:0.1,label:'Gas NH₃ on warming'},
+    'NaOH_excess':{obs:'Pungent NH₃ gas increases on warming; turns red litmus blue',eq:'NH₄⁺ + OH⁻ → NH₃↑ + H₂O',inf:'NH₄⁺ confirmed',pptCol:'transparent',pptOp:0.1,label:'NH₃ gas ↑'},
+    'NH3_dilute':{obs:'No reaction (cannot add NH₃ to test for NH₄⁺)',eq:'—',inf:'Use NaOH with warming to test for NH₄⁺',pptCol:'transparent',pptOp:0.1,label:'No test'},
+    'NH3_excess':{obs:'Not applicable for NH₄⁺ identification',eq:'—',inf:'—',pptCol:'transparent',pptOp:0.1,label:'Not applicable'},
+    'flame':{obs:'No characteristic flame colour',eq:'—',inf:'No alkali metal',flame:'none',label:'No colour'},
+    'AgNO3':{obs:'No relevant precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'BaCl2':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'HCl_CO3':{obs:'No effervescence',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+  },
+  'Na+':{
+    summary:'No precipitate with NaOH or NH₃. No reaction with anion tests (cation). Persistent yellow-orange flame is the ONLY test — key identifier.',
+    'NaOH_dilute':{obs:'No precipitate',eq:'—',inf:'Na⁺ not identified by NaOH test; use flame test',pptCol:'transparent',pptOp:0.1,label:'No precipitate'},
+    'NaOH_excess':{obs:'No precipitate in excess',eq:'—',inf:'Flame test required',pptCol:'transparent',pptOp:0.1,label:'No reaction'},
+    'NH3_dilute':{obs:'No precipitate',eq:'—',inf:'Cannot identify Na⁺ with NH₃',pptCol:'transparent',pptOp:0.1,label:'No reaction'},
+    'NH3_excess':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',pptOp:0.1,label:'No reaction'},
+    'flame':{obs:'Persistent YELLOW / ORANGE flame colour',eq:'—',inf:'Na⁺ CONFIRMED — yellow/orange is unique to sodium',flame:'#eab308',label:'YELLOW/ORANGE ✓'},
+    'AgNO3':{obs:'No relevant precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'BaCl2':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'HCl_CO3':{obs:'No effervescence',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+  },
+  'K+':{
+    summary:'No precipitate with NaOH or NH₃. Lilac/pale violet flame — fleeting. Use blue cobalt glass to see through Na⁺ interference.',
+    'NaOH_dilute':{obs:'No precipitate',eq:'—',inf:'K⁺ not identified by NaOH test; use flame test',pptCol:'transparent',pptOp:0.1,label:'No precipitate'},
+    'NaOH_excess':{obs:'No precipitate in excess',eq:'—',inf:'Flame test required',pptCol:'transparent',pptOp:0.1,label:'No reaction'},
+    'NH3_dilute':{obs:'No precipitate',eq:'—',inf:'Cannot identify K⁺ with NH₃',pptCol:'transparent',pptOp:0.1,label:'No reaction'},
+    'NH3_excess':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',pptOp:0.1,label:'No reaction'},
+    'flame':{obs:'Lilac/pale violet flame — fleeting; view through blue cobalt glass to confirm',eq:'—',inf:'K⁺ CONFIRMED — lilac/violet is unique to potassium',flame:'#8b5cf6',label:'LILAC/VIOLET ✓'},
+    'AgNO3':{obs:'No relevant precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'BaCl2':{obs:'No precipitate',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+    'HCl_CO3':{obs:'No effervescence',eq:'—',inf:'—',pptCol:'transparent',label:'—'},
+  }
+};
+
+let selIon='Fe3+', selReag='NaOH_dilute';
+
+function selectIon(ion,btn){
+  selIon=ion;
+  document.querySelectorAll('#sim-qualitative-block .obs-card:first-child .test-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateQualDisplay();
+}
+function selectReagent(reag,btn){
+  selReag=reag;
+  const allRBtns=document.querySelectorAll('#sim-qualitative-block .obs-card:last-child .test-btn');
+  allRBtns.forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateQualDisplay();
+}
+
+function updateQualDisplay(){
+  const d=qualData[selIon];
+  if(!d)return;
+  const r=d[selReag];
+  if(!r)return;
+  document.getElementById('qual-obs-main').textContent=r.obs;
+  document.getElementById('qual-ionic-eq').textContent=r.eq;
+  document.getElementById('qual-inference').textContent=r.inf;
+  document.getElementById('qi-ion-name').textContent=selIon;
+  document.getElementById('qi-summary').textContent=d.summary;
+  buildQualSVG(r,selReag);
+}
+
+function buildQualSVG(r,reag){
+  const area=document.getElementById('tt-svg-area');
+  const text=document.getElementById('qual-reaction-text');
+  const isFlamTest=reag==='flame';
+  if(isFlamTest){
+    const flameCol=r.flame||'none';
+    area.innerHTML=`
+      <svg width="260" height="200" viewBox="0 0 260 200">
+        <rect width="260" height="200" fill="#1a1a2e" rx="10"/>
+        <!-- Bunsen burner -->
+        <rect x="115" y="155" width="30" height="45" rx="4" fill="#555"/>
+        <rect x="108" y="193" width="44" height="7" rx="3" fill="#444"/>
+        <!-- Blue base flame -->
+        <ellipse cx="130" cy="152" rx="14" ry="10" fill="rgba(60,120,255,0.7)"/>
+        <!-- Main flame -->
+        ${flameCol!=='none'?`
+          <ellipse cx="130" cy="128" rx="18" ry="28" fill="${flameCol}" opacity="0.9">
+            <animate attributeName="rx" values="18;15;20;16;18" dur="0.7s" repeatCount="indefinite"/>
+            <animate attributeName="ry" values="28;32;24;30;28" dur="0.7s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="130" cy="115" rx="10" ry="16" fill="white" opacity="0.5"/>
+        `:`<ellipse cx="130" cy="140" rx="14" ry="14" fill="rgba(60,120,255,0.8)"/>`}
+        <!-- Wire loop -->
+        <line x1="130" y1="80" x2="130" y2="142" stroke="#ccc" stroke-width="2"/>
+        <circle cx="130" cy="80" r="7" fill="none" stroke="#ccc" stroke-width="2"/>
+        <!-- Labels -->
+        <rect x="10" y="10" width="240" height="30" rx="6" fill="rgba(255,255,255,0.1)"/>
+        <text x="130" y="30" font-size="12" fill="${flameCol!=='none'?flameCol:'#aaa'}" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700">${r.label}</text>
+      </svg>`;
+    text.innerHTML=`<strong>Flame Test — ${selIon}</strong><br>${r.obs}`;
+    return;
+  }
+  // Test tube display
+  const pptH=r.pptCol!=='transparent'?75:5;
+  const liqCol=r.pptCol==='transparent'?'rgba(200,230,240,0.4)':r.pptCol;
+  area.innerHTML=`
+    <div style="text-align:center">
+      <svg width="80" height="160" viewBox="0 0 80 160">
+        <!-- Test tube -->
+        <rect x="22" y="10" width="36" height="130" rx="18" fill="none" stroke="#94d2bd" stroke-width="2"/>
+        <!-- Solution in tube -->
+        <clipPath id="ttClip"><rect x="23" y="11" width="34" height="128" rx="17"/></clipPath>
+        <!-- Base liquid -->
+        <rect x="23" y="50" width="34" height="89" fill="rgba(200,230,240,0.5)" clip-path="url(#ttClip)"/>
+        <!-- Precipitate / result -->
+        ${r.pptCol!=='transparent'?`<rect x="23" y="${139-pptH}" width="34" height="${pptH}" fill="${liqCol}" opacity="${r.pptOp}" clip-path="url(#ttClip)"/>`:''}
+        <!-- Bubbles for gas tests -->
+        ${reag==='HCl_CO3'&&r.label!=='No gas'?`
+          <circle cx="35" cy="100" r="3" fill="none" stroke="#aaa" stroke-width="1" opacity="0.7"><animate attributeName="cy" values="120;60;20" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0.4;0" dur="2s" repeatCount="indefinite"/></circle>
+          <circle cx="48" cy="110" r="2.5" fill="none" stroke="#aaa" stroke-width="1" opacity="0.6"><animate attributeName="cy" values="130;70;30" dur="2.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0.4;0" dur="2.3s" repeatCount="indefinite"/></circle>`:''}
+      </svg>
+      <div style="font-size:11px;font-weight:700;color:var(--ink);margin-top:4px;font-family:'JetBrains Mono',monospace;max-width:90px;text-align:center">${r.label}</div>
+    </div>`;
+  text.innerHTML=`<strong>${selIon} + ${selReag.replace(/_/g,' ')}</strong><br>${r.obs}`;
+}
+
+function initQualSim(){
+  updateQualDisplay();
+}
+
+// ══════════════ YOUTUBE DATA ══════════════
+const ytVideos=[
+  {
+    id:'PiHBvM0JbTQ',
+    title:'WAEC Chemistry Practical 2025: Titration Explained with Calculations',
+    desc:'Nigerian WAEC 2025 tutorial covering how to perform acid-base titration correctly, record readings, and solve calculations. Specifically tailored for Nigerian SS3 students sitting the WAEC chemistry practical exam.',
+    tags:['Nigerian','WAEC 2025','Titration','Calculations','SS3']
+  },
+  {
+    id:'sys_iyTtSmg',
+    title:'2025 Pre-WAEC Chemistry Practical — Step-by-Step Guide',
+    desc:'Complete step-by-step guide to mastering acid-base titration for WAEC 2025 practical examination. Covers setup, procedure, concordant titres, and calculation methods used in Nigerian WAEC exams.',
+    tags:['Nigerian','WAEC 2025','Pre-WAEC','Step-by-Step']
+  },
+  {
+    id:'h1qOXsItQec',
+    title:'WAEC 2025 Chemistry Practical — Titration Full Video Explained',
+    desc:'Full WAEC 2025 chemistry practical video covering titration demonstration and qualitative analysis techniques including identification of cations. Prepared specifically for Nigerian WAEC candidates.',
+    tags:['Nigerian','WAEC 2025','Full Video','Titration','Qualitative']
+  },
+  {
+    id:'7gRlP9FSNLg',
+    title:'WAEC 2023 Chemistry Practical Titration — The Logic Tutor',
+    desc:'HCl titrated against hydrated sodium trioxocarbonate(IV) — Na₂CO₃. Real WAEC Nigeria past practical question solved step by step. Covers recording, concordant titres, and mole ratio calculations.',
+    tags:['Nigerian','WAEC 2023','Na₂CO₃','HCl','The Logic Tutor']
+  },
+  {
+    id:'Xkgml9tnZPQ',
+    title:'WAEC Chemistry Practical Alt. A: Titration 2025 — Final Revision',
+    desc:'Final revision video for WAEC Alternative A titration 2025. Must-watch for any Nigerian student sitting Chemistry WAEC Practical Alt. A. Covers all likely titration scenarios and marking scheme points.',
+    tags:['Nigerian','WAEC 2025','Alt A','Final Revision','Marking Scheme']
+  },
+  {
+    id:'-y7nVizx4RY',
+    title:'WAEC Chemistry Practical — Titration (A Must Watch!)',
+    desc:'Nigerian chemistry teacher guide for WAEC students. Covers apparatus setup, filling the burette, performing the titration, reading concordant titres, and full calculation walkthrough.',
+    tags:['Nigerian','WAEC','Titration','Must Watch','Full Guide']
+  },
+  {
+    id:'OjVglX3kdcU',
+    title:'2025 WAEC Chemistry Practical — Complete Qualitative Analysis Guide',
+    desc:'Step-by-step guide to qualitative analysis for 2025 WAEC Chemistry Practical exam. Covers observation, inference, and ionic equations for cations and anions. Specially prepared for Nigerian SS3 WAEC candidates.',
+    tags:['Nigerian','WAEC 2025','Qualitative Analysis','Complete Guide','SS3']
+  },
+  {
+    id:'fCT-ON6UXpo',
+    title:'2025 WAEC Chemistry Practical — Qualitative Analysis',
+    desc:'WAEC 2025 qualitative analysis tutorial demonstrating identification of cations, anions, and gases. Covers NaOH test, NH₃ test, flame test, and anion tests as required for Nigerian WAEC chemistry practical.',
+    tags:['Nigerian','WAEC 2025','Qualitative Analysis','Cations','Anions']
+  },
+  {
+    id:'e932Fhxrizs',
+    title:'2024 WAEC Chemistry Practical — Qualitative Analysis (For Teachers)',
+    desc:'Science Chef Academy step-by-step analysis of WAEC qualitative analysis specimens. Covers how to systematically approach salt analysis and write correct ionic equations.',
+    tags:['Nigerian','WAEC 2024','Teachers Guide','Salt Analysis','Science Chef']
+  },
+  {
+    id:'Hc1N3-l4QBw',
+    title:'2024 WAEC Chemistry Practical — Qualitative Analysis Live Session',
+    desc:'Science Chef Academy live session demonstrating step-by-step qualitative analysis for the 2024 WAEC Chemistry Practical. Real-time walkthrough of cation and anion identification with observations and inferences.',
+    tags:['Nigerian','WAEC 2024','Live Session','Science Chef','Cations','Anions']
+  },
+  {
+    id:'Pix1RBfT84o',
+    title:'2025 WAEC Chemistry Practical — Top 2 Likely Qualitative Analysis Q&A',
+    desc:'Top 2 most likely qualitative analysis questions for 2025 WAEC Chemistry Practical with full answers. Covers probable cation and anion combinations Nigerian students will face.',
+    tags:['Nigerian','WAEC 2025','Likely Questions','Science Chef','Q&A']
+  },
+  {
+    id:'gL1PklJmO-k',
+    title:'2025 WAEC Chemistry Practical — Alt. B Qualitative Analysis Q&A',
+    desc:'Science Chef Academy covers likely qualitative analysis questions for 2025 WAEC Chemistry Practical Alternative B. Full answers with observations, inferences, and ionic equations for Nigerian students.',
+    tags:['Nigerian','WAEC 2025','Alt B','Qualitative Analysis','Science Chef']
+  },
+];
+
+let curVid=0;
+function loadVideo(i,btn){
+  curVid=i;
+  document.querySelectorAll('.yt-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const v=ytVideos[i];
+  const ytUrl=`https://www.youtube.com/watch?v=${v.id}`;
+  // Update thumbnail
+  const img=document.getElementById('yt-thumb-img');
+  img.src=`https://img.youtube.com/vi/${v.id}/maxresdefault.jpg`;
+  img.onerror=function(){this.src=`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`;};
+  // Update open link
+  document.getElementById('yt-open-link').href=ytUrl;
+  document.getElementById('yt-title').textContent=v.title;
+  document.getElementById('yt-desc').textContent=v.desc;
+  const tags=document.getElementById('yt-tags');
+  tags.innerHTML=v.tags.map(t=>`<span class="yt-tag">${t}</span>`).join('');
+}
+function openYTVideo(){
+  const v=ytVideos[curVid];
+  window.open(`https://www.youtube.com/watch?v=${v.id}`,'_blank','noopener');
+}
+
+// ══════════════ QUIZ ══════════════
+const questions=[
+  {q:"Which piece of apparatus delivers a FIXED accurate volume of solution into a conical flask?",opts:["Burette","Measuring cylinder","Pipette","Volumetric flask"],ans:2,exp:"A pipette delivers a fixed, accurate volume (e.g. 25.0 cm³). A burette delivers variable volumes."},
+  {q:"Before any burette reading is taken, which step is ESSENTIAL?",opts:["Add indicator to the burette","Remove the funnel from the burette","Fill burette to exactly 10 cm³","Rinse with distilled water only"],ans:1,exp:"The funnel MUST be removed before readings — liquid in the funnel drains during titration giving falsely low readings."},
+  {q:"NaOH is added to a sample. A reddish-brown gelatinous precipitate forms, insoluble in excess NaOH. Which cation is present?",opts:["Fe²⁺","Fe³⁺","Cu²⁺","Zn²⁺"],ans:1,exp:"Fe³⁺ gives a reddish-brown gelatinous precipitate with NaOH that is insoluble in excess."},
+  {q:"A colourless gas is bubbled through limewater which turns MILKY WHITE. The gas is:",opts:["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"],ans:2,exp:"CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O. The insoluble CaCO₃ causes the milky white turbidity."},
+  {q:"25.0 cm³ of NaOH required 20.0 cm³ of 0.100 mol/dm³ HCl (1:1 ratio). What is the concentration of NaOH?",opts:["0.100 mol/dm³","0.080 mol/dm³","0.125 mol/dm³","0.050 mol/dm³"],ans:1,exp:"C(NaOH) = C(HCl) × V(HCl) ÷ V(NaOH) = (0.100 × 20.0) ÷ 25.0 = 0.080 mol/dm³"},
+  {q:"When diluting concentrated sulphuric acid, the correct safety procedure is:",opts:["Add water to acid slowly","Add acid to water slowly while stirring","Heat the mixture gently","Use a plastic container"],ans:1,exp:"Always add ACID to WATER — the exothermic reaction is controlled in the larger volume of water. Adding water to acid causes dangerous spattering."},
+  {q:"Cu²⁺ ions are treated with excess ammonia solution. What is observed?",opts:["White ppt → colourless solution","Pale blue ppt → deep blue solution","Reddish-brown ppt, insoluble","Green ppt turning brown"],ans:1,exp:"Cu²⁺ gives pale blue ppt with dilute NH₃, which dissolves in excess to form deep blue [Cu(NH₃)₄]²⁺ (tetraamminecopper II)."},
+  {q:"What is the correct test for hydrogen gas?",opts:["Glowing splint relights","Damp red litmus turns blue","Burns with a squeaky pop","Turns limewater milky"],ans:2,exp:"H₂ burns with a characteristic squeaky pop when a burning splint is held at the tube mouth."},
+  {q:"In acid-base titration, 'concordant titres' means:",opts:["Titres that are exactly equal","Titres that agree within ±0.10 cm³","All three titres averaged including rough","The average of all readings"],ans:1,exp:"Concordant titres agree to within ±0.10 cm³. The rough titre is NEVER included in the average."},
+  {q:"Which indicator is most suitable for a strong acid–strong base titration?",opts:["Litmus","Universal indicator","Phenolphthalein","Starch solution"],ans:2,exp:"Phenolphthalein (pH 8.2–10.0) gives a sharp, unambiguous endpoint for strong acid–strong base titrations."},
+  {q:"To test for sulphate ions (SO₄²⁻), which is the correct procedure?",opts:["Add BaCl₂ directly","Add dilute HCl then BaCl₂","Add AgNO₃ + dilute HNO₃","Add dilute H₂SO₄ then AgNO₃"],ans:1,exp:"Add dilute HCl FIRST to remove interfering CO₃²⁻ and SO₃²⁻ ions, then add BaCl₂. White ppt of BaSO₄, insoluble in excess HCl."},
+  {q:"AgNO₃ added to a solution (acidified with dil HNO₃) gives a white curdy ppt that dissolves in dilute NH₃. Which anion is present?",opts:["SO₄²⁻","Br⁻","Cl⁻","CO₃²⁻"],ans:2,exp:"AgCl (white curdy) is soluble in dilute NH₃. AgBr (pale yellow) is sparingly soluble, and AgI (yellow) is insoluble in NH₃."},
+  {q:"In the Brown Ring Test for NO₃⁻, what is poured carefully down the side of the test tube?",opts:["Dilute HCl","Freshly prepared FeSO₄","Concentrated H₂SO₄","Dilute HNO₃"],ans:2,exp:"Conc. H₂SO₄ is carefully poured to form a separate layer. The brown ring at the interface is [Fe(NO)]SO₄."},
+  {q:"The flame test colour for potassium (K⁺) is:",opts:["Brick red","Yellow/orange","Lilac/pale violet","Green/blue"],ans:2,exp:"K⁺ gives a lilac/pale violet flame. It can be masked by Na⁺ — view through blue cobalt glass to confirm."},
+  {q:"A student reads a burette from ABOVE the meniscus. This causes:",opts:["Reading is too HIGH","Reading is too LOW","No effect on reading","Reading becomes doubled"],ans:1,exp:"Parallax error: reading from above the meniscus gives a falsely LOW reading. Always align eyes with the liquid surface."},
+  {q:"Which PPE specifically protects against chemical splashes to the eyes?",opts:["Lab coat","Nitrile gloves","Safety goggles","Face mask"],ans:2,exp:"Safety goggles are essential to protect eyes from chemical splashes and must be worn at ALL times in the laboratory."},
+  {q:"Zn²⁺ gives a white ppt with NaOH. How does it behave with EXCESS NaOH?",opts:["Ppt turns blue","Ppt dissolves → colourless solution (amphoteric)","Ppt turns reddish-brown","Ppt dissolves → deep blue solution"],ans:1,exp:"Zn(OH)₂ is amphoteric — it dissolves in excess NaOH. Al³⁺ also does this. Deep blue only occurs with Cu²⁺ + excess NH₃."},
+  {q:"Chlorine gas (Cl₂) is brought near damp blue litmus paper. What is observed?",opts:["Paper turns red then bleaches white","Paper turns blue only","Paper turns red only","Paper turns yellow"],ans:0,exp:"Cl₂ first turns blue litmus red (it is acidic), then bleaches both colours to white via the action of HClO formed in water."},
+  {q:"Excess NaOH is added to a solution and pungent gas evolved on warming turns damp red litmus blue. This confirms:",opts:["Fe²⁺ ions present","NH₄⁺ ions present","CO₃²⁻ ions present","Na⁺ ions present"],ans:1,exp:"NH₄⁺ + OH⁻ → NH₃↑ + H₂O (on warming). NH₃ is the only common laboratory gas that turns red litmus blue."},
+  {q:"A student includes the rough titre (26.30 cm³) in their average along with T1=25.00 and T2=25.05. What is the error?",opts:["Titres added incorrectly","Rough titre must NEVER be included in the average","T1 and T2 are not concordant","Should have used burette instead of pipette"],ans:1,exp:"The rough titre is for finding the approximate endpoint ONLY — it is NEVER used in the calculation. Only concordant accurate titres are averaged."}
+];
+
+let uAns={}, subm=false;
+function initQuiz(){
+  if(document.getElementById('quiz-container').children.length) return;
+  uAns={}; subm=false;
+  const c=document.getElementById('quiz-container'); c.innerHTML='';
+  questions.forEach((q,qi)=>{
+    const d=document.createElement('div'); d.className='q-block';
+    d.innerHTML=`<div class="q-text"><span class="q-badge">${qi+1}</span>${q.q}</div>
+      <div class="q-opts">${q.opts.map((o,oi)=>`<label class="q-opt" id="qo-${qi}-${oi}">
+        <input type="radio" name="q${qi}" value="${oi}" onchange="pickA(${qi},${oi})"> ${o}
+      </label>`).join('')}</div>
+      <div class="q-fb" id="qfb-${qi}"></div>`;
+    c.appendChild(d);
+  });
+  buildDots();
+}
+function buildDots(){
+  const g=document.getElementById('q-dots'); g.innerHTML='';
+  questions.forEach((_,i)=>{
+    const d=document.createElement('div'); d.className='pdot'; d.id='pd-'+i; d.textContent=i+1; g.appendChild(d);
+  });
+}
+function pickA(qi,oi){
+  uAns[qi]=oi;
+  document.querySelectorAll(`[id^="qo-${qi}-"]`).forEach(e=>e.classList.remove('picked'));
+  document.getElementById(`qo-${qi}-${oi}`).classList.add('picked');
+  const done=Object.keys(uAns).length;
+  document.getElementById('q-pb').style.width=(done/questions.length*100)+'%';
+  document.getElementById('q-msg').textContent=done+' of '+questions.length+' answered';
+}
+function submitQuiz(){
+  if(subm)return; subm=true;
+  let score=0;
+  questions.forEach((q,qi)=>{
+    const sel=uAns[qi];
+    const fb=document.getElementById('qfb-'+qi);
+    fb.classList.add('show');
+    if(sel===q.ans){
+      score++;
+      fb.className='q-fb show ok'; fb.textContent='✓ Correct! '+q.exp;
+      document.getElementById(`qo-${qi}-${sel}`)?.classList.add('correct');
+      document.getElementById('pd-'+qi).className='pdot ok'; document.getElementById('pd-'+qi).textContent='✓';
+    }else{
+      fb.className='q-fb show bad'; fb.textContent=(sel!==undefined?'✗ Incorrect. ':'Not answered. ')+q.exp;
+      if(sel!==undefined) document.getElementById(`qo-${qi}-${sel}`)?.classList.add('wrong');
+      document.getElementById(`qo-${qi}-${q.ans}`)?.classList.add('correct');
+      document.getElementById('pd-'+qi).className='pdot bad'; document.getElementById('pd-'+qi).textContent='✗';
+    }
+  });
+  document.getElementById('q-score').textContent=score;
+  document.getElementById('q-pb').style.width='100%';
+  const msgs=['Keep studying — review the theory section!','Good effort — check the explanations above carefully.','Solid understanding. Revise a few areas.','Great performance! Nearly exam ready.','Outstanding! Fully WAEC ready! 🎉'];
+  document.getElementById('q-msg').textContent=msgs[Math.min(4,Math.floor(score/questions.length*4.99))];
+}
+function resetQuiz(){
+  document.getElementById('quiz-container').innerHTML='';
+  initQuiz();
+  document.getElementById('q-score').textContent='0';
+  document.getElementById('q-pb').style.width='0%';
+  document.getElementById('q-msg').textContent='Answer all questions then submit.';
+}
+</script>
+</body>
+</html>
